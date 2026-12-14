@@ -5,22 +5,26 @@ const jobExp = [
 		title: 'Senior Security Engineer (L5)',
 		period: 'Feb 2022 – Present',
 		subtitle:
-			'Promoted Oct 2024 · Cloud Security & Networking Tech Lead · 1,531 merged code reviews',
+			'Promoted Oct 2024 · AI & Cloud Security Tech Lead · 1,531 merged code reviews',
 		summary:
-			'Serving as Tech Lead for cloud networking security and go-to builder for Google’s most ambiguous internal cloud and AI security challenges—turning fleet-wide risks into self-service platforms that unblock major product launches.',
+			'Tech Lead driving AI and cloud security architecture at Google—securing managed Vertex AI across 3,000+ projects, shipping production LLM/RAG security automation, and building Go/Spanner infrastructure that isolates AI research workloads and unblocks flagship AI launches.',
 		isCurrent: true,
 		highlights: [
 			{
-				label: 'Enterprise Cloud Egress:',
-				text: 'Sole-authored Google’s centralized internal GCP egress platform (Secure Web Proxy + Network Connectivity Center), building a Go/Spanner control plane and custom Terraform provider to dynamically shard past GCP’s 250-spoke limit with regional TLS 1.2+ inspection.'
+				label: 'Managed AI Security & Google I/O Launches:',
+				text: 'Architected managed Vertex AI security (Terraform modules + IAM Deny model-exfiltration controls) to safely scale adoption from ~600 teams to 3,000+ projects, and unblocked flagship Google I/O AI developer launches by replacing scaling-capped VPC-SC perimeters with org-wide access boundaries.'
 			},
 			{
-				label: 'Managed AI & Launch Unblocking:',
-				text: 'Architected managed Vertex AI security (Terraform + IAM Deny exfiltration controls) to scale adoption to 3,000+ projects, and unblocked flagship Google I/O AI launches and internal cloud platforms with org-wide access boundaries.'
+				label: 'Production LLM & RAG Security Automation:',
+				text: 'Conceived and shipped an automated Vertex AI Vector Search RAG GitHub App on Cloud Run—turning natural-language security policies into PR reviews at ~$0.15 each backed by an LLM-as-judge evaluation suite—while driving SLSA Level 3 attestation across 1,000+ GCP orgs.'
 			},
 			{
-				label: 'Serverless, AI Automation & Governance:',
-				text: 'Co-initiated a hardened internal serverless platform (400+ teams), led 15-day remediation of a 91-day P0 internal RPC exposure, shipped an automated Vertex AI RAG PR security reviewer (~$0.15/review), eliminated public ingress across 35.2M webhooks/mo, and co-founded an org-wide Terraform code-quality certification program.'
+				label: 'Enterprise Cloud Egress & AI Isolation:',
+				text: 'Sole-authored Google’s centralized internal GCP egress platform (Secure Web Proxy + Network Connectivity Center), building a Go/Spanner control plane and custom Terraform provider to shard past GCP’s 250-spoke limit with regional TLS 1.2+ inspection and dedicated single-tenant isolation for high-sensitivity AI research workloads.'
+			},
+			{
+				label: 'Serverless Platform & P0 Leadership:',
+				text: 'Co-initiated a hardened internal serverless platform (400+ teams), led 15-day remediation of a 91-day P0 internal RPC exposure, eliminated public ingress across 35.2M webhooks/mo, and co-founded an org-wide Terraform code-quality certification program.'
 			}
 		]
 	},

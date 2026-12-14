@@ -9,8 +9,8 @@ import {
 
 export const CATEGORIES = [
 	{ id: 'All', label: 'All', icon: LayoutGrid },
-	{ id: 'Architecture', label: 'Architecture', icon: Network },
 	{ id: 'AI & Automation', label: 'AI & Automation', icon: Sparkles },
+	{ id: 'Architecture', label: 'Architecture', icon: Network },
 	{ id: 'Fleet Governance', label: 'Fleet Governance', icon: ShieldCheck },
 	{ id: 'Leadership & Product', label: 'Leadership & Product', icon: Award },
 	{ id: 'Nike', label: 'Nike', icon: Building2 }
@@ -18,38 +18,55 @@ export const CATEGORIES = [
 
 export const PROJECTS = [
 	{
+		id: 'managed-ai',
+		title: 'AI Platform Security & Google I/O Launch Unblocking',
+		org: 'Google',
+		period: '2025–2026',
+		category: 'AI & Automation',
+		metric: '3,000+ AI Projects',
+		accentBg: 'from-purple-50 via-white to-rose-50',
+		summary:
+			'Enterprise AI teams move fast, and legacy VPC-SC perimeters couldn’t scale to match Google I/O AI launch timelines. I architected managed Vertex AI security—enforcing model-exfiltration controls to safely scale adoption from ~600 teams to 3,000+ projects—and replaced brittle perimeters with org-wide access boundaries to unblock flagship internal AI platforms on schedule.',
+		highlights: [
+			'Built reusable Terraform modules, IAM Deny model-exfiltration controls, and least-privilege custom roles that enabled managed Vertex AI rollout and safely scaled AI adoption from ~600 teams to 3,000+ projects.',
+			'Unblocked flagship Google I/O launches for internal AI developer tooling and self-service cloud platforms on deadline by replacing scaling-capped VPC-SC perimeters with Principal Access Boundaries, Hierarchical Firewalls, and Identity-Aware Proxy (IAP) org policies.',
+			'Drove 10 failing organizational security policies to full compliance while keeping internal AI applications private by default.'
+		],
+		tags: ['Vertex AI', 'Model Exfiltration', 'Terraform', 'IAM Deny']
+	},
+	{
+		id: 'daice-supply-chain',
+		title: 'Production LLM Security Reviewer (Vertex AI RAG)',
+		org: 'Google',
+		period: '2025–2026',
+		category: 'AI & Automation',
+		metric: '~$0.15 / Review',
+		accentBg: 'from-emerald-50 via-white to-teal-50',
+		summary:
+			'Manual security reviews don’t scale to thousands of infrastructure PRs, so I conceived and shipped a production Vertex AI RAG GitHub App that turns natural-language security policies into automated code reviews at ~$0.15 each. Built with an LLM-as-judge evaluation suite, it ran alongside my work co-launching SLSA Level 3 attestation across 1,000+ GCP orgs.',
+		highlights: [
+			'Conceived, architected, and shipped an applied AI review service on Cloud Run powered by Vertex AI Vector Search RAG, policy-linking storage, Firestore, and an LLM-as-judge evaluation suite to benchmark precision and recall.',
+			'Enabled security teams to author guardrails in natural language rather than brittle regexes—cutting automated Terraform and security PR review costs to ~$0.15 per review.',
+			'Co-launched SLSA Level 3 build-attestation enforcement for internal Git and GitHub-hosted Cloud Run workloads, accelerating attestation readiness across 1,000+ GCP orgs (~725K projects) ahead of a Q2 2027 roadmap.'
+		],
+		tags: ['Vertex AI RAG', 'LLM-as-Judge', 'Vector Search', 'SLSA Level 3']
+	},
+	{
 		id: 'egress-platform',
-		title: 'Enterprise Cloud Egress Platform',
+		title: 'Enterprise Cloud Egress & AI Workload Isolation',
 		org: 'Google',
 		period: '2026',
 		category: 'Architecture',
 		metric: '250+ Spoke Scale',
 		accentBg: 'from-rose-50 via-white to-pink-50',
 		summary:
-			"GCP's native Network Connectivity Center (NCC) hits a hard 250-spoke ceiling—a major blocker for enterprise-scale centralized egress. I sole-authored the architecture and led engineering for Google's internal egress platform, building a Go/Spanner control plane and custom Terraform provider to shard seamlessly past that limit with regional TLS 1.2+ inspection.",
+			"High-sensitivity AI research workloads require strict egress boundaries, yet GCP's Network Connectivity Center (NCC) hits a hard 250-spoke ceiling. I sole-authored Google's centralized internal egress platform—building a Go/Spanner control plane and custom Terraform provider to shard seamlessly past that limit with dedicated AI tenant isolation and regional TLS 1.2+ inspection.",
 		highlights: [
 			'Architected and built a Go/Spanner control-plane broker paired with a custom Terraform provider to dynamically shard workloads across hubs, breaking past GCP’s 250-spoke NCC ceiling.',
-			'Delivered cross-region global-access gateway discovery, colocated regional Private CA TLS 1.2+ inspection, and dedicated single-tenant hub isolation for high-sensitivity AI research workloads.',
+			'Delivered dedicated single-tenant hub isolation for high-sensitivity AI research workloads, alongside cross-region global-access gateway discovery and colocated regional Private CA TLS 1.2+ inspection.',
 			'Re-architected the GitHub Enterprise egress compiler to treat GCP as the live source of truth, adding malformed-tenant quarantine and blocking presubmit validation so misconfigurations never reach production.'
 		],
-		tags: ['Go', 'Spanner', 'Terraform', 'Secure Web Proxy', 'GCP Networking']
-	},
-	{
-		id: 'managed-ai',
-		title: 'Managed AI Security & Launch Unblocking',
-		org: 'Google',
-		period: '2025–2026',
-		category: 'AI & Automation',
-		metric: '3,000+ Projects',
-		accentBg: 'from-purple-50 via-white to-rose-50',
-		summary:
-			'High-profile AI launches move fast, and legacy VPC-SC perimeters couldn’t scale to match Google I/O timelines. I architected managed Vertex AI security—safely scaling adoption from ~600 teams to 3,000+ projects—and replaced brittle perimeters with org-wide access boundaries to unblock flagship internal AI platforms on schedule.',
-		highlights: [
-			'Built reusable Terraform modules, IAM Deny model-exfiltration controls, and least-privilege custom roles that enabled Vertex AI rollout and safely scaled adoption from ~600 teams to 3,000+ projects.',
-			'Unblocked flagship Google I/O launches for internal AI developer tooling and self-service cloud platforms on deadline by replacing scaling-capped VPC-SC perimeters with Principal Access Boundaries, Hierarchical Firewalls, and Identity-Aware Proxy (IAP) org policies.',
-			'Drove 10 failing organizational security policies to full compliance while keeping internal applications private by default.'
-		],
-		tags: ['Vertex AI', 'Terraform', 'IAM Deny', 'Org Policies']
+		tags: ['Go', 'Spanner', 'Terraform', 'AI Isolation', 'GCP Networking']
 	},
 	{
 		id: 'webhook-governance',
@@ -86,23 +103,6 @@ export const PROJECTS = [
 		tags: ['Cloud Run', 'App Engine', 'Security Strategy', 'P0 Response']
 	},
 	{
-		id: 'daice-supply-chain',
-		title: 'LLM-Powered PR Security Reviewer & Supply-Chain Parity',
-		org: 'Google',
-		period: '2025–2026',
-		category: 'AI & Automation',
-		metric: '~$0.15 / Review',
-		accentBg: 'from-emerald-50 via-white to-teal-50',
-		summary:
-			'Manual security reviews don’t scale to thousands of Terraform PRs, so I built a production Vertex AI RAG GitHub App that turns natural-language security policies into automated PR reviews at ~$0.15 each. Alongside it, I co-launched SLSA Level 3 supply-chain attestation for Cloud Run and accelerated readiness across 1,000+ GCP orgs.',
-		highlights: [
-			'Conceived, architected, and shipped an AI PR review service on Cloud Run backed by Vertex AI Vector Search RAG, policy-linking storage, Firestore, and an LLM-as-judge evaluation suite to keep review quality measurable.',
-			'Co-launched SLSA Level 3 build-attestation enforcement for both internal Git repositories and GitHub-hosted Cloud Run workloads, bringing external repos to full supply-chain parity.',
-			'Accelerated multi-org binary attestation readiness across 1,000+ GCP orgs (~725K projects), pulling forward milestones ahead of a Q2 2027 roadmap.'
-		],
-		tags: ['Vertex AI RAG', 'GitHub App', 'SLSA Level 3', 'Cloud Run']
-	},
-	{
 		id: 'iam-compliance',
 		title: 'Enterprise IAM & Compliance Governance',
 		org: 'Google',
@@ -121,20 +121,20 @@ export const PROJECTS = [
 	},
 	{
 		id: 'gnotebooks',
-		title: 'Internal Knowledge Workspace & Chrome Extension',
+		title: 'AI-Synced Knowledge Workspace & Chrome Extension',
 		org: 'Google',
 		period: '2022–2026',
 		category: 'Leadership & Product',
 		metric: '6K–8K MAU (+600%)',
 		accentBg: 'from-orange-50 via-white to-amber-50',
 		summary:
-			'As sole owner of a self-initiated 20% product, I grew an internal research workspace into an everyday tool reaching 6K–8K monthly active users (+600% after migrating off legacy App Engine onto Cloud Run). I also built its companion Manifest V3 Chrome extension (2.6K MAU) from scratch with Drive, Tab Groups, and NotebookLM sync.',
+			'As sole owner of a self-initiated 20% product, I grew an internal research workspace into an everyday tool reaching 6K–8K monthly active users (+600% after migrating off legacy App Engine onto Cloud Run). I also built its companion Manifest V3 Chrome extension (2.6K MAU) from scratch with bidirectional NotebookLM AI sync, Drive conflict resolution, and Tab Groups.',
 		highlights: [
 			'Migrated web hosting from legacy App Engine to a hardened internal Cloud Run platform—eliminating cold starts and driving a 600% surge in monthly active users to 6K–8K MAU.',
-			'Built a monorepo Angular Manifest V3 Chrome extension (2.6K MAU) from the ground up with Google Drive conflict-resolution sync, Tab Groups, Workspace Docs comments, and bidirectional NotebookLM sync.',
+			'Built a monorepo Angular Manifest V3 Chrome extension (2.6K MAU) from the ground up with bidirectional NotebookLM sync, Google Drive conflict-resolution sync, Tab Groups, and Workspace Docs comments.',
 			'Automated the end-to-end weekly release pipeline for Chrome Web Store publishing and cryptographically verified extension builds.'
 		],
-		tags: ['TypeScript', 'Angular', 'Chrome MV3', 'Cloud Run']
+		tags: ['TypeScript', 'Angular', 'NotebookLM Sync', 'Chrome MV3']
 	},
 	{
 		id: 'nike-governance',
