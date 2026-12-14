@@ -5,22 +5,22 @@ const jobExp = [
 		title: 'Senior Security Engineer (L5)',
 		period: 'Feb 2022 – Present',
 		subtitle:
-			'Promoted Oct 2024 · Tech Lead, Cloud Native Networking · 1,531 landed CLs/PRs',
+			'Promoted Oct 2024 · Cloud Security & Networking Tech Lead · 1,531 merged code reviews',
 		summary:
-			'Serving as Tech Lead for Cloud Native Networking and go-to builder for Google’s most ambiguous internal cloud and AI security challenges—turning fleet-wide risks into self-service platforms that unblock major product launches.',
+			'Serving as Tech Lead for cloud networking security and go-to builder for Google’s most ambiguous internal cloud and AI security challenges—turning fleet-wide risks into self-service platforms that unblock major product launches.',
 		isCurrent: true,
 		highlights: [
 			{
-				label: 'Cloud Native Networking:',
-				text: 'Sole-authored Google’s centralized internal GCP egress platform (SWP + NCC), building a Go/Spanner control plane and custom Terraform provider to dynamically shard past GCP’s 250-spoke limit with regional TLS 1.2+ inspection.'
+				label: 'Enterprise Cloud Egress:',
+				text: 'Sole-authored Google’s centralized internal GCP egress platform (Secure Web Proxy + Network Connectivity Center), building a Go/Spanner control plane and custom Terraform provider to dynamically shard past GCP’s 250-spoke limit with regional TLS 1.2+ inspection.'
 			},
 			{
-				label: 'Managed AI & I/O Unblocking:',
-				text: 'Architected first-party Vertex AI security (Terraform + IAM Deny exfiltration controls) to scale adoption to 3,000+ projects, and unblocked flagship Google I/O launches for internal AI Studio and EasyGCP with org-wide security boundaries.'
+				label: 'Managed AI & Launch Unblocking:',
+				text: 'Architected managed Vertex AI security (Terraform + IAM Deny exfiltration controls) to scale adoption to 3,000+ projects, and unblocked flagship Google I/O AI launches and internal cloud platforms with org-wide access boundaries.'
 			},
 			{
 				label: 'Serverless, AI Automation & Governance:',
-				text: 'Co-initiated Corp Run (400+ teams), led 15-day remediation of a 91-day P0 Prod RPC exposure, shipped DAICE (a ~$0.15/review Vertex AI RAG PR reviewer), eliminated public ingress across 35.2M webhooks/mo, and co-founded Google’s Terraform Readability program.'
+				text: 'Co-initiated a hardened internal serverless platform (400+ teams), led 15-day remediation of a 91-day P0 internal RPC exposure, shipped an automated Vertex AI RAG PR security reviewer (~$0.15/review), eliminated public ingress across 35.2M webhooks/mo, and co-founded an org-wide Terraform code-quality certification program.'
 			}
 		]
 	},

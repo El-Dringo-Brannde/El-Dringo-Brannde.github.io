@@ -61,7 +61,7 @@ export const PROFILE = {
 	bio: 'My career started as an EMT, evolved through UI/UX and full-stack software engineering, and landed in cloud security—a path that taught me how systems fail under pressure and why developers route around controls that slow them down. Today at Google, I seek out ambiguous, high-stakes problems with no playbook and build end-to-end platforms—from Go/Spanner control planes and custom Terraform providers to Vertex AI security automation—that keep the fleet safe while helping teams ship faster.',
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security Eng.' },
-		{ value: '1,531', label: 'Landed CLs & PRs' },
+		{ value: '1,531', label: 'Merged Code Reviews' },
 		{ value: '3,000+', label: 'AI Projects Secured' },
 		{ value: '35.2M/mo', label: 'Private Webhooks' }
 	]
