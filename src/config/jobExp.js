@@ -1,64 +1,57 @@
 const jobExp = [
 	{
+		id: 'google',
+		company: 'Google',
+		title: 'Senior Security Engineer (L5)',
+		period: 'Feb 2022 – Present',
+		subtitle:
+			'Promoted Oct 2024 · Tech Lead, Cloud Native Networking · 1,531 landed CLs/PRs',
+		summary:
+			'Serving as Tech Lead for Cloud Native Networking and go-to builder for Google’s most ambiguous internal cloud and AI security challenges—turning fleet-wide risks into self-service platforms that unblock major product launches.',
+		isCurrent: true,
+		highlights: [
+			{
+				label: 'Cloud Native Networking:',
+				text: 'Sole-authored Google’s centralized internal GCP egress platform (SWP + NCC), building a Go/Spanner control plane and custom Terraform provider to dynamically shard past GCP’s 250-spoke limit with regional TLS 1.2+ inspection.'
+			},
+			{
+				label: 'Managed AI & I/O Unblocking:',
+				text: 'Architected first-party Vertex AI security (Terraform + IAM Deny exfiltration controls) to scale adoption to 3,000+ projects, and unblocked flagship Google I/O launches for internal AI Studio and EasyGCP with org-wide security boundaries.'
+			},
+			{
+				label: 'Serverless, AI Automation & Governance:',
+				text: 'Co-initiated Corp Run (400+ teams), led 15-day remediation of a 91-day P0 Prod RPC exposure, shipped DAICE (a ~$0.15/review Vertex AI RAG PR reviewer), eliminated public ingress across 35.2M webhooks/mo, and co-founded Google’s Terraform Readability program.'
+			}
+		]
+	},
+	{
+		id: 'nike',
+		company: 'Nike',
 		title: 'Senior Cloud Security Engineer',
-		description: `InfraDevSecops engineer in charge of making Google Cloud a first class Cloud Service provider at Nike. Such as designing automated remediations across the entire organization. Governing, updating, and managing exceptions for organization policies across all the projects.
-		\n 
-		Currently working on building out of the box secure cloud infrastructure using Terraform and service catalog. Along with doing complete end to end project automation, with security guard rails built in.
-		`,
-		company: 'Nike Inc.',
-		start: '03/01/20',
-		end: 'Present'
-	},
-	{
-		title: 'Cloud Engineer',
-		description: `Currently designing a manageable way to edit & deploy network firewall rules. Using an infrastructure as code, rules are viewable to the entire organization, and automatically deployed upon changes. 
-		\n
-		Saving the Nike network team endless man hours processing tickets for firewall exceptions, this allows engineers to submit a pull request to make the exact change they need.`,
-		company: 'Nike Inc.',
-		start: '09/04/19',
-		end: '03/01/20'
-	},
-	{
-		title: 'Full Stack Engineer',
-		description: `Developed an automated process of taking designer artwork and making it print ready. Meeting the exact specifications of the printer, saving about four hours of labor for each design that gets created. The project has since been picked up and being used by the Nike By You (Nike iD) team. 
-		\n
-		Designed & implemented a ReactJS/Mobx website to create a new classified method of making shoes. The website served as a front end to program a manufacturing machine, that used a custom file format. While at the same time abstracting all the technicalities so that more Nike engineers can use the machine.`,
-		company: 'Nike Inc.',
-		start: '03/04/19',
-		end: '09/04/19'
-	},
-	{
-		title: 'Automation Engineer',
-		description: ` Audited the termination process of Nike Employees, automating a full days worth of work into a minute long Python script. This ensured that Nike employees that had been terminated, had their access revoked in a single day from up to a month to prevent access from any potentially disgruntled employees. 
-		\n
-		Automated how Corporate Information Security blacklists/whitelists IP addresses. Unifying to a single source of truth of what IP address ranges are safe or not, making it both easily accessible and maintainable.`,
-		company: 'Nike Inc.',
-		start: '09/04/18',
-		end: '03/04/19'
-	},
-	{
-		title: 'Software Development Intern',
-		description: `
-      Worked inside a data and analytics team, that primarily used Angular.JS, Node.JS, HapiJS, and MongoDB as their tech stack. Then deployment was handled by a kubernetes and docker combo to be deployed to the cloud, along with a Gulp build system to put it all together.
-      \n
-      Worked on multiple projects ranging from anything to a social networking app for interns and new hires find eachother during lunch. Or a homegrown skill searching website to help employees find other employees with the proper skills to contribute to a project. Even fixing bugs and adding features to a home made spending aggregator, built on top of yet another home grown ETL engine. All the way to tracking, displaying, and querying what product releases are on time or delayed within the company.
-      \n
-      Also led the charge on my team of bringing their tech stack from old vanilla Javascript in ES5, to the newer class based, async/await features of ES7. Standardized projects in respect to how they are beautified, started, and documented, to help ease the learning curve of people contributing to new projects they have never touched before.
-      `,
-		company: 'CDK Global',
-		start: '06/15/17',
-		end: 'Present'
-	},
-	{
-		title: 'Undergraduate Student Research Assistant',
-		description: `
-      One of the main developers on a PhD students project in developing a new kind of IDE called Synectic/Bonsai which focused on problem solving and Human Computer Interactions rather than just coding. Tech stack included mostly ElectronJS, NodeJS, and jQuery.
-      \n
-      Responsibilties included choosing and developing a testing framework to automate correct placement of cards. Implemented a miniature terminal to run commands from inside the IDE. Along with improving efficiency, by splitting and coordinating parallel processes within the IDE. Then, added Markdown support for taking quick notes and saving the files locally.
-      `,
-		company: 'Oregon State University',
-		start: 'October 2016',
-		end: 'September 2016'
+		period: 'Sep 2018 – Mar 2022',
+		subtitle:
+			'4 roles in 3.5 yrs: Automation Eng → Full Stack Eng → Cloud Eng → Senior Cloud Security Eng · Beaverton, OR',
+		summary:
+			'Progressed across four engineering roles spanning AWS, Azure, GCP, and full-stack product delivery—turning manual security, offboarding, and manufacturing bottlenecks into automated self-service platforms.',
+		isCurrent: false,
+		highlights: [
+			{
+				label: 'GCP Security Posture & Parity (2020–2022):',
+				text: 'Owned Nike’s Google Cloud security landscape via centralized IaC workflows—governing Org Policies, IAM, firewalls, automated remediation, and vendor integrations to match governance parity with Nike’s other CSPs.'
+			},
+			{
+				label: 'Azure Firewall IaC & Hybrid Ops (2019–2020):',
+				text: 'Automated Azure firewall import, editing, and deployment with Python and Terraform—replacing manual ServiceNow ticket queues with developer self-service (weeks → minutes)—and built Python Hybrid Worker VM health/backup POCs.'
+			},
+			{
+				label: 'Full-Stack & Nike By You Automation (2019):',
+				text: 'Built TypeScript/AWS Lambda inventory sync and RBAC for an internal Shopify store (20x sales growth), print-ready artwork automation adopted by Nike By You (~4 hrs saved/design), and a React/MobX shoe-manufacturing UI.'
+			},
+			{
+				label: 'AWS Fleet WAF & Offboarding (2018–2019):',
+				text: 'Automated Jenkins/Python WAF deployments across ~1,000 AWS accounts from a unified IP allow/deny source of truth, and built a 1-minute AWS Lambda termination script cutting access revocation from 1 month to 1 day.'
+			}
+		]
 	}
 ];
 

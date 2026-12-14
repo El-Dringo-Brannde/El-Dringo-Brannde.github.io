@@ -1,110 +1,84 @@
-import React from 'react';
-import SkewedContainer from 'sc-react';
+import React, { useState } from 'react';
 
-import ExpSection from './expSection';
-import EduSection from './eduSection';
 import jobExp from '../../config/jobExp';
 import eduExp from '../../config/eduExp';
+import techStack from '../../config/skills';
+import ExpSection from './expSection';
+import EduSection from './eduSection';
+import ConnectCard from './connectCard';
 
-import { Grid, Icon, Divider, Button, Typography } from '@material-ui/core';
+const Resume = ({ onToast }) => {
+	const [expandedRoles, setExpandedRoles] = useState({
+		google: true,
+		nike: true
+	});
 
-import ScrollAnimation from 'react-animate-on-scroll';
+	const toggleRole = key => {
+		setExpandedRoles(prev => ({ ...prev, [key]: !prev[key] }));
+	};
 
-const Resume = () => (
-	<SkewedContainer
-		top="right"
-		bottom="right"
-		bgColor="white"
-		className="resume"
-		noMargin
-	>
-		<Grid container justify="center">
-			<ScrollAnimation animateOnce animateIn="bounceInDown">
-				<Typography
-					variant="h1"
-					className="text-center"
-					component="div"
-				>
-					R&#233;sum&#233;
-				</Typography>
-			</ScrollAnimation>
-		</Grid>
-		<Grid container justify="center">
-			<ScrollAnimation animateOnce animateIn="bounceInDown">
-				<Button
-					variant="text"
-					href="https://github.com/El-Dringo-Brannde/Resume/blob/master/Resume.pdf"
-				>
-					<Icon>get_app</Icon>
-					Download
-				</Button>
-			</ScrollAnimation>
-		</Grid>
-		<Divider style={{ margin: '5vh 15vw', width: '70vw' }} />
-		<Grid container justify="center">
-			<Grid item lg={2} style={{ padding: 20 }}>
-				<ScrollAnimation animateOnce animateIn="bounceInLeft">
-					<Typography variant="h4">Experience</Typography>
-				</ScrollAnimation>
-			</Grid>
-			<Grid item lg={8} style={{ padding: 20 }}>
-				<ScrollAnimation animateOnce animateIn="bounceInRight">
-					{jobExp.map(job => (
-						<ExpSection
-							key={job.start}
-							title={job.title}
-							iconType="work"
-							description={job.description
-								.split('\n')
-								.map((i, idx) => (
-									<p key={idx}>
-										{i}
-										<br />
-									</p>
-								))}
-							company={job.company}
-							start={job.start}
-							end={job.end}
-						/>
-					))}
-					<Divider />
-				</ScrollAnimation>
-			</Grid>
-		</Grid>
-		<Grid container justify="center">
-			<Grid item lg={2} style={{ padding: 20 }}>
-				<ScrollAnimation animateOnce animateIn="bounceInLeft">
-					<Typography variant="h4">Education</Typography>
-				</ScrollAnimation>
-			</Grid>
-			<Grid item lg={8} style={{ padding: 20 }}>
-				<ScrollAnimation animateOnce animateIn="bounceInRight">
-					{eduExp.map(school => (
-						<EduSection
-							key={school.start}
-							title={school.title}
-							description={school.description
-								.split('\n')
-								.map((i, idx) => {
-									return <span key={idx}>{i}</span>;
-								})}
-							academics={school.academics}
-							company={school.name}
-							awards={school.awards}
-							activities={school.activities}
-							start={school.start}
-							end={school.end}
-						/>
-					))}
-				</ScrollAnimation>
-			</Grid>
-		</Grid>
-		<br />
-		<br />
-		<br />
-		<br />
-		<br />
-	</SkewedContainer>
-);
+	return (
+		<section
+			id="experience"
+			className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20"
+		>
+			<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+				<div className="lg:col-span-8 space-y-12">
+					<div>
+						<h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#222222] mb-8">
+							Experience &amp; Leadership
+						</h2>
+
+						<div className="space-y-8">
+							{jobExp.map(job => (
+								<ExpSection
+									key={job.id}
+									job={job}
+									isExpanded={Boolean(expandedRoles[job.id])}
+									onToggle={() => toggleRole(job.id)}
+								/>
+							))}
+						</div>
+					</div>
+
+					<div id="education" className="pt-8 border-t border-[#EBEBEB]">
+						<h2 className="text-2xl font-extrabold tracking-tight text-[#222222] mb-5">
+							Education
+						</h2>
+						<div className="space-y-4">
+							{eduExp.map(edu => (
+								<EduSection
+									key={edu.school}
+									school={edu.school}
+									degree={edu.degree}
+									honors={edu.honors}
+									period={edu.period}
+								/>
+							))}
+						</div>
+					</div>
+
+					<div className="pt-8 border-t border-[#EBEBEB]">
+						<h2 className="text-2xl font-extrabold tracking-tight text-[#222222] mb-5">
+							Core Stack &amp; Platforms
+						</h2>
+						<div className="flex flex-wrap gap-2.5">
+							{techStack.map(tech => (
+								<span
+									key={tech}
+									className="px-4 py-2 rounded-full bg-white border border-[#DDDDDD] text-sm font-semibold text-[#222222] shadow-xs hover:border-[#FF5A5F] hover:text-[#FF5A5F] transition-colors"
+								>
+									{tech}
+								</span>
+							))}
+						</div>
+					</div>
+				</div>
+
+				<ConnectCard onToast={onToast} />
+			</div>
+		</section>
+	);
+};
 
 export default Resume;

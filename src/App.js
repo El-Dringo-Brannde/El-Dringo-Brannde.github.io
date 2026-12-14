@@ -1,24 +1,16 @@
 import React from 'react';
-
-import NavBar from './components/nav/bar';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import './globals.css';
-
 import HomePage from './pages/home';
-import { BrowserRouter, Route, Switch } from 'react-router-dom';
-
-const Portfolio = () => (
-	<>
-		<NavBar />
-		<HomePage />
-	</>
-);
 
 const App = () => (
 	<BrowserRouter>
-		<Switch>
-			<Route path="/" exact component={Portfolio} />
-		</Switch>
+		<Routes>
+			<Route path="/" element={<HomePage />} />
+			<Route path="*" element={<HomePage />} />
+		</Routes>
 	</BrowserRouter>
 );
+
 export default App;

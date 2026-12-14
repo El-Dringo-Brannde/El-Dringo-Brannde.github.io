@@ -1,135 +1,36 @@
 import React from 'react';
-import SkewedContainer from 'sc-react';
+import { MapPin } from 'lucide-react';
 
-import ScrollAnimation from 'react-animate-on-scroll';
+import { NAV_ITEMS, PROFILE } from '../../config/bio';
+import { scrollToSection } from '../../utils/dom';
 
-import { Card, Grid, Typography, Divider, Button } from '@material-ui/core';
-
-import './footer.css';
-
-const Foot = () => (
-	<SkewedContainer
-		top="left"
-		bgColor="#E64A19"
-		className="contact-me"
-		noMargin
-	>
-		<ScrollAnimation animateOnce animateIn="bounceInDown">
-			<Grid container justify="center">
-				<Typography
-					variant="h1"
-					className="center-text"
-					component="div"
-				>
-					Contact Me
-				</Typography>
-				<Divider
-					style={{
-						margin: '5vh 15vw',
-						width: '70vw'
-					}}
-				/>
-			</Grid>
-		</ScrollAnimation>
-		<Grid
-			container
-			justify="center"
-			style={{
-				marginBottom: '5vh'
-			}}
-		>
-			<Grid
-				item
-				lg={3}
-				style={{
-					margin: '25px 35px',
-					maxWidth: '70vw'
-				}}
-			>
-				<ScrollAnimation animateOnce animateIn="bounceInLeft">
-					<Typography
-						variant="body2"
-						style={{
-							fontSize: '1rem'
-						}}
+const Foot = ({ onNavigate = scrollToSection }) => (
+	<footer className="bg-[#F7F7F7] border-t border-[#EBEBEB]">
+		<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#717171]">
+			<div className="flex items-center gap-2">
+				<span>
+					© {PROFILE.copyrightYear} {PROFILE.name}
+				</span>
+				<span>·</span>
+				<span className="inline-flex items-center gap-1">
+					<MapPin className="w-3.5 h-3.5 text-[#FF5A5F]" />
+					{PROFILE.location}
+				</span>
+			</div>
+			<div className="no-print flex items-center gap-5 font-medium">
+				{NAV_ITEMS.map(item => (
+					<button
+						key={item.id}
+						type="button"
+						onClick={() => onNavigate(item.id)}
+						className="hover:text-[#222222] transition-colors cursor-pointer"
 					>
-						I 'd love to answer any questions you may have about my
-						availability, skills, any of the work I have done, or
-						just to get to know me better.
-					</Typography>
-					<br />
-					<Typography
-						variant="body2"
-						style={{
-							fontSize: '1rem',
-							marginBottom: 50
-						}}
-					>
-						Please feel free to contact me through any of the
-						methods below, or take a look at some more work of mine
-						as well.
-					</Typography>
-					<Grid container justify="center">
-						<Button href="mailto:Brandondring31@gmail.com?Subject=Github%20Portfolio">
-							<i
-								className="fas fa-envelope fa-lg "
-								style={{
-									marginRight: 5
-								}}
-							/>
-							Email
-						</Button>
-						<Button href="https://www.linkedin.com/in/brandon-dring/">
-							<i
-								className="fab fa-linkedin fa-lg "
-								style={{
-									marginRight: 5
-								}}
-							/>
-							Linked In
-						</Button>
-						<Button href="https://github.com/El-Dringo-Brannde">
-							<i
-								className="fab fa-github fa-lg "
-								style={{
-									marginRight: 5
-								}}
-							/>
-							Github
-						</Button>
-					</Grid>
-				</ScrollAnimation>
-			</Grid>
-			<Grid
-				item
-				lg={3}
-				style={{
-					margin: '25px 35px',
-					maxWidth: '40vw'
-				}}
-			>
-				<ScrollAnimation animateOnce animateIn="bounceInRight">
-					<Card raised>
-						<img
-							src={process.env.PUBLIC_URL + '/DirtbikePhoto.jpg'}
-							className="contact-photo"
-						/>
-					</Card>
-				</ScrollAnimation>
-			</Grid>
-		</Grid>
-		<footer
-			style={{
-				background: '#00B0FF'
-			}}
-		>
-			<Grid container justify="center">
-				<Grid item>
-					<div> Made with ❤️ in Beaverton, Oregon.</div>
-				</Grid>
-			</Grid>
-		</footer>
-	</SkewedContainer>
+						{item.label}
+					</button>
+				))}
+			</div>
+		</div>
+	</footer>
 );
 
 export default Foot;
