@@ -4,7 +4,7 @@ import { PROFILE } from '../../config/bio';
 import CareerStepper from './careerStepper';
 import ProfileCard from './profileCard';
 
-const AboutMe = ({ onToast }) => (
+const AboutMe = () => (
 	<section
 		id="about"
 		className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#EBEBEB]"
@@ -28,7 +28,7 @@ const AboutMe = ({ onToast }) => (
 			</div>
 
 			<div className="lg:col-span-5">
-				<ProfileCard onToast={onToast} />
+				<ProfileCard />
 			</div>
 		</div>
 	</section>

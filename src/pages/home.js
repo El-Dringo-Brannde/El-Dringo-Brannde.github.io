@@ -26,7 +26,7 @@ const HomePage = () => {
 		<div className="min-h-screen bg-white text-[#222222] font-sans antialiased selection:bg-[#FFE4E6] selection:text-[#FF5A5F]">
 			<NavBar onNavigate={scrollToSection} />
 			<main>
-				<AboutMe onToast={triggerToast} />
+				<AboutMe />
 				<Portfolio onSelectProject={setSelectedProject} />
 				<Resume onToast={triggerToast} />
 			</main>

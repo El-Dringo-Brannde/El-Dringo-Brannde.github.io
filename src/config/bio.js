@@ -53,6 +53,7 @@ export const PROFILE = {
 	wordmark: 'Brandon Dring',
 	name: 'Brandon Dring',
 	initials: 'BD',
+	headshot: null, // Set to e.g. '/headshot.jpg' once placed in public/
 	roleSummary: 'Senior Security Engineer · Tech Lead at Google',
 	badge: 'Senior Security Engineer (L5) · Google · Portland, OR',
 	location: 'Portland, OR',
