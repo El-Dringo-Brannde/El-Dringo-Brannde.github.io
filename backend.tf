@@ -27,6 +27,7 @@ module "init" {
 module "deploy" {
   source     = "./terraform/"
   project_id = var.project_id
+  image_tag  = var.image_tag
 
   depends_on = [module.init]
 }

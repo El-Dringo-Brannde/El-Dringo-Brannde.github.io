@@ -10,3 +10,8 @@ variable "required_services" {
 variable "project_id" {
   default = "el-dringo-brannde-io"
 }
+
+variable "image_tag" {
+  type    = string
+  default = "latest"
+}
