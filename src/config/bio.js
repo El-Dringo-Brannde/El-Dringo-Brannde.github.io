@@ -51,9 +51,9 @@ export const CAREER_STEPS = [
 
 export const PROFILE = {
 	name: 'Brandon Dring',
-	headshot: null, // Set to e.g. '/headshot.jpg' once placed in public/
+	headshot: '/headshot.jpg',
 	roleSummary: 'Senior Security Engineer · Tech Lead at Google',
-	badge: 'Senior Security Engineer (L5) · Google · Portland, OR',
+	badge: 'Senior Security Engineer · Google · Portland, OR',
 	location: 'Portland, OR',
 	headline: 'Cloud & AI Security Infrastructure.',
 	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. Today at Google, I work on cloud and AI security infrastructure—writing Go/Spanner control planes, custom Terraform providers, and Vertex AI security tooling.',
