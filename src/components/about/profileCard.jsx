@@ -29,10 +29,6 @@ const ProfileCard = () => (
 							)}
 						</div>
 					</div>
-
-					<div className="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center border-2 border-white shadow-sm pointer-events-none">
-						<ShieldCheck className="w-4 h-4" />
-					</div>
 				</div>
 
 				<h2 className="mt-4 text-2xl font-extrabold text-ink tracking-tight">
