@@ -7,8 +7,7 @@ import { copyTextToClipboard } from '../../utils/dom';
 const formatDisplayUrl = url => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
 
 const COPYABLE_FIELDS = [
-	{ key: 'email', label: 'Email', value: CONTACT_INFO.email },
-	{ key: 'phone', label: 'Phone', value: CONTACT_INFO.phone }
+	{ key: 'email', label: 'Email', value: CONTACT_INFO.email }
 ];
 
 const LINK_FIELDS = [

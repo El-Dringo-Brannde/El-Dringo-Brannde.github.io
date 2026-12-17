@@ -70,7 +70,6 @@ export const CONTACT_INFO = {
 	description:
 		'Open to roles and conversations in cloud security architecture, AI security, and platform engineering.',
 	email: 'brandon.lee.dring@gmail.com',
-	phone: '+(1) 541-510-5034',
 	linkedinUrl: 'https://www.linkedin.com/in/brandon-dring/',
 	portfolioUrl: 'https://portfolio.eldringobrannde.dev/',
 	emailSubject: 'Connecting from your portfolio'
