@@ -50,14 +50,11 @@ export const CAREER_STEPS = [
 ];
 
 export const PROFILE = {
-	wordmark: 'Brandon Dring',
 	name: 'Brandon Dring',
-	initials: 'BD',
 	headshot: null, // Set to e.g. '/headshot.jpg' once placed in public/
 	roleSummary: 'Senior Security Engineer · Tech Lead at Google',
 	badge: 'Senior Security Engineer (L5) · Google · Portland, OR',
 	location: 'Portland, OR',
-	copyrightYear: '2026',
 	headline: 'Building cloud and AI security systems teams actually use.',
 	bio: 'I started out as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. That background shapes how I work: calm incident triage, practical developer workflows, and shipping the underlying infrastructure myself—from Go/Spanner control planes and custom Terraform providers to Vertex AI security automation.',
 	stats: [
@@ -75,8 +72,7 @@ export const CONTACT_INFO = {
 	email: 'brandon.lee.dring@gmail.com',
 	phone: '+(1) 541-510-5034',
 	portfolioUrl: 'https://portfolio.eldringobrannde.dev/',
-	portfolioDisplay: 'portfolio.eldringobrannde.dev',
-	emailSubject: 'Connecting%20from%20your%20portfolio'
+	emailSubject: 'Connecting from your portfolio'
 };
 
 export const NAV_ITEMS = [

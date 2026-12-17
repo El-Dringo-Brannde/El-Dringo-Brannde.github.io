@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { CATEGORIES, PROJECTS } from '../../config/projects';
+import { Container, SectionHeading } from '../common/ui';
 import PortfolioCard from './cards';
 
 const Portfolio = ({ onSelectProject }) => {
@@ -12,26 +13,25 @@ const Portfolio = ({ onSelectProject }) => {
 			: PROJECTS.filter(project => project.category === activeCategory);
 
 	return (
-		<section
+		<Container
+			as="section"
 			id="impact"
-			className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 border-b border-[#EBEBEB]"
+			className="py-14 lg:py-20 border-b border-line"
 		>
 			<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
 				<div>
-					<h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#222222]">
-						Selected Work
-					</h2>
-					<p className="text-sm sm:text-base text-[#717171] mt-1">
+					<SectionHeading>Selected Work</SectionHeading>
+					<p className="text-sm sm:text-base text-muted mt-1">
 						Cloud security, AI automation, and infrastructure systems
 						built across Google &amp; Nike.
 					</p>
 				</div>
-				<span className="no-print text-xs font-semibold text-[#717171] bg-[#F7F7F7] px-3.5 py-1.5 rounded-full border border-[#EBEBEB] self-start sm:self-auto">
+				<span className="no-print text-xs font-semibold text-muted bg-surface px-3.5 py-1.5 rounded-full border border-line self-start sm:self-auto">
 					Select a card for details
 				</span>
 			</div>
 
-			<div className="no-print flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-[#EBEBEB] mb-8">
+			<div className="no-print flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-line mb-8">
 				{CATEGORIES.map(cat => {
 					const Icon = cat.icon;
 					const isActive = activeCategory === cat.id;
@@ -42,15 +42,15 @@ const Portfolio = ({ onSelectProject }) => {
 							onClick={() => setActiveCategory(cat.id)}
 							className={`group shrink-0 flex flex-col items-center gap-2 pb-3 border-b-2 transition-all cursor-pointer ${
 								isActive
-									? 'border-[#222222] text-[#222222]'
-									: 'border-transparent text-[#717171] hover:text-[#222222] hover:border-[#DDDDDD]'
+									? 'border-ink text-ink'
+									: 'border-transparent text-muted hover:text-ink hover:border-line-strong'
 							}`}
 						>
 							<Icon
 								className={`w-5 h-5 ${
 									isActive
-										? 'text-[#222222]'
-										: 'text-[#717171] group-hover:text-[#222222]'
+										? 'text-ink'
+										: 'text-muted group-hover:text-ink'
 								}`}
 							/>
 							<span className="text-xs font-semibold whitespace-nowrap">
@@ -70,7 +70,7 @@ const Portfolio = ({ onSelectProject }) => {
 					/>
 				))}
 			</div>
-		</section>
+		</Container>
 	);
 };
 

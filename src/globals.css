@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+	--color-ink: #222222;
+	--color-muted: #717171;
+	--color-line: #ebebeb;
+	--color-line-strong: #dddddd;
+	--color-surface: #f7f7f7;
+	--color-brand: #ff5a5f;
+	--color-brand-deep: #e31c5f;
+	--color-brand-soft: #fff0f1;
+	--color-brand-selection: #ffe4e6;
+}
+
 .no-scrollbar::-webkit-scrollbar {
 	display: none;
 }

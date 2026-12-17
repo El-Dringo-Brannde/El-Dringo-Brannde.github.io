@@ -23,7 +23,7 @@ const HomePage = () => {
 	}, []);
 
 	return (
-		<div className="min-h-screen bg-white text-[#222222] font-sans antialiased selection:bg-[#FFE4E6] selection:text-[#FF5A5F]">
+		<div className="min-h-screen bg-white text-ink font-sans antialiased selection:bg-brand-selection selection:text-brand">
 			<NavBar onNavigate={scrollToSection} />
 			<main>
 				<AboutMe />

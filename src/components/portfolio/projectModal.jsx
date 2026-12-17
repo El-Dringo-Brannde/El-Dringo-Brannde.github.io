@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { X } from 'lucide-react';
 
+import { BulletList, TagList } from '../common/ui';
+
 const TRANSITION_MS = 220;
 
 const ProjectModal = ({ project, onClose }) => {
@@ -72,7 +74,7 @@ const ProjectModal = ({ project, onClose }) => {
 			onClick={onClose}
 		>
 			<div
-				className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-[#EBEBEB] overflow-hidden max-h-[90vh] flex flex-col"
+				className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-line overflow-hidden max-h-[90vh] flex flex-col"
 				style={{
 					opacity: isVisible ? 1 : 0,
 					transform: isVisible
@@ -82,20 +84,20 @@ const ProjectModal = ({ project, onClose }) => {
 				}}
 				onClick={e => e.stopPropagation()}
 			>
-				<div className="px-6 py-4 border-b border-[#EBEBEB] flex items-center justify-between">
+				<div className="px-6 py-4 border-b border-line flex items-center justify-between">
 					<div className="flex items-center gap-2">
-						<span className="text-xs font-bold uppercase tracking-wider text-[#FF5A5F]">
+						<span className="text-xs font-bold uppercase tracking-wider text-brand">
 							{renderedProject.category}
 						</span>
-						<span className="text-[#DDDDDD]">·</span>
-						<span className="text-xs font-semibold text-[#717171]">
+						<span className="text-line-strong">·</span>
+						<span className="text-xs font-semibold text-muted">
 							{renderedProject.org} ({renderedProject.period})
 						</span>
 					</div>
 					<button
 						type="button"
 						onClick={onClose}
-						className="p-2 rounded-full hover:bg-[#F7F7F7] text-[#222222] transition-colors cursor-pointer"
+						className="p-2 rounded-full hover:bg-surface text-ink transition-colors cursor-pointer"
 						aria-label="Close modal"
 					>
 						<X className="w-5 h-5" />
@@ -104,48 +106,37 @@ const ProjectModal = ({ project, onClose }) => {
 
 				<div className="p-6 sm:p-8 overflow-y-auto space-y-6">
 					<div className="flex flex-wrap items-start justify-between gap-3">
-						<h3 className="text-2xl font-extrabold text-[#222222] leading-tight">
+						<h3 className="text-2xl font-extrabold text-ink leading-tight">
 							{renderedProject.title}
 						</h3>
-						<span className="px-3.5 py-1.5 rounded-full bg-[#FFF0F1] text-[#FF5A5F] text-xs font-extrabold shrink-0">
+						<span className="px-3.5 py-1.5 rounded-full bg-brand-soft text-brand text-xs font-extrabold shrink-0">
 							{renderedProject.metric}
 						</span>
 					</div>
 
-					<p className="text-base text-[#717171] leading-relaxed">
+					<p className="text-base text-muted leading-relaxed">
 						{renderedProject.summary}
 					</p>
 
-					<div className="p-5 rounded-2xl bg-[#F7F7F7] border border-[#EBEBEB] space-y-3">
-						<h4 className="text-xs font-extrabold uppercase tracking-wider text-[#222222]">
+					<div className="p-5 rounded-2xl bg-surface border border-line space-y-3">
+						<h4 className="text-xs font-extrabold uppercase tracking-wider text-ink">
 							Key Outcomes &amp; Architecture
 						</h4>
-						<ul className="space-y-2.5 text-sm text-[#222222]">
-							{renderedProject.highlights.map((item, i) => (
-								<li key={i} className="flex items-start gap-2.5">
-									<span className="w-1.5 h-1.5 rounded-full bg-[#FF5A5F] mt-2 shrink-0" />
-									<span className="leading-relaxed">
-										{item}
-									</span>
-								</li>
-							))}
-						</ul>
+						<BulletList
+							items={renderedProject.highlights}
+							className="text-ink"
+						/>
 					</div>
 
 					<div>
-						<h4 className="text-xs font-extrabold uppercase tracking-wider text-[#717171] mb-2.5">
+						<h4 className="text-xs font-extrabold uppercase tracking-wider text-muted mb-2.5">
 							Technologies &amp; Scope
 						</h4>
-						<div className="flex flex-wrap gap-2">
-							{renderedProject.tags.map(tag => (
-								<span
-									key={tag}
-									className="px-3 py-1.5 rounded-full bg-[#F7F7F7] border border-[#EBEBEB] text-xs font-semibold text-[#222222]"
-								>
-									{tag}
-								</span>
-							))}
-						</div>
+						<TagList
+							tags={renderedProject.tags}
+							variant="pill"
+							className="gap-2"
+						/>
 					</div>
 				</div>
 			</div>
