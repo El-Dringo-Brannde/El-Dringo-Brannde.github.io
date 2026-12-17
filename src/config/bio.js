@@ -45,7 +45,7 @@ export const CAREER_STEPS = [
 		icon: ShieldCheck,
 		title: 'Cloud & AI Security Architecture',
 		insight:
-			'At Google, I take on loosely defined cloud and AI security problems and turn them into production platforms that protect the fleet without blocking launches.'
+			'At Google, I design and build cloud and AI security infrastructure—from centralized egress and IAM controls to automated PR security reviews.'
 	}
 ];
 
@@ -55,8 +55,8 @@ export const PROFILE = {
 	roleSummary: 'Senior Security Engineer · Tech Lead at Google',
 	badge: 'Senior Security Engineer (L5) · Google · Portland, OR',
 	location: 'Portland, OR',
-	headline: 'Building cloud and AI security systems teams actually use.',
-	bio: 'I started out as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. That background shapes how I work: calm incident triage, practical developer workflows, and shipping the underlying infrastructure myself—from Go/Spanner control planes and custom Terraform providers to Vertex AI security automation.',
+	headline: 'Cloud & AI Security Infrastructure.',
+	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. Today at Google, I work on cloud and AI security infrastructure—writing Go/Spanner control planes, custom Terraform providers, and Vertex AI security tooling.',
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security Eng.' },
 		{ value: '1,531', label: 'Merged Code Reviews' },
