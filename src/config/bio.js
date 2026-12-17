@@ -13,7 +13,9 @@ export const CAREER_STEPS = [
 		icon: HeartPulse,
 		title: 'Incident Triage Under Pressure',
 		insight:
-			'Working in emergency response trained me to stay calm during high-stakes incidents, isolate root causes quickly, and focus on the highest-impact actions first.'
+			'Working in emergency response trained me to stay calm during ' +
+			'high-stakes incidents, isolate root causes quickly, and focus on ' +
+			'the highest-impact actions first.'
 	},
 	{
 		id: 'uiux',
@@ -21,7 +23,9 @@ export const CAREER_STEPS = [
 		icon: LayoutTemplate,
 		title: 'Usability & Developer Empathy',
 		insight:
-			'Building user interfaces reinforced a simple rule: if a security control adds unnecessary friction, people will work around it. Good guardrails fit how developers already work.'
+			'Building user interfaces reinforced a simple rule: if a security ' +
+			'control adds unnecessary friction, people will work around it. ' +
+			'Good guardrails fit how developers already work.'
 	},
 	{
 		id: 'swe',
@@ -29,7 +33,9 @@ export const CAREER_STEPS = [
 		icon: Code2,
 		title: 'Full-Stack & Systems Engineering',
 		insight:
-			'Full-stack product work gave me the background to write Go/Spanner control planes, custom Terraform providers, and internal web apps directly rather than stopping at policy docs.'
+			'Full-stack product work gave me the background to write ' +
+			'Go/Spanner control planes, custom Terraform providers, and ' +
+			'internal web apps directly rather than stopping at policy docs.'
 	},
 	{
 		id: 'automation',
@@ -37,7 +43,9 @@ export const CAREER_STEPS = [
 		icon: Workflow,
 		title: 'Self-Service Infrastructure',
 		insight:
-			'Focused on replacing manual ticket queues with Terraform pipelines, policy-as-code, and automated remediation that scale across thousands of cloud accounts and projects.'
+			'Focused on replacing manual ticket queues with Terraform ' +
+			'pipelines, policy-as-code, and automated remediation that scale ' +
+			'across thousands of cloud accounts and projects.'
 	},
 	{
 		id: 'security',
@@ -45,7 +53,9 @@ export const CAREER_STEPS = [
 		icon: ShieldCheck,
 		title: 'Cloud & AI Security Architecture',
 		insight:
-			'At Google, I design and build cloud and AI security infrastructure—from centralized egress and IAM controls to automated PR security reviews.'
+			'At Google, I design and build cloud and AI security ' +
+			'infrastructure—from centralized egress and IAM controls to ' +
+			'automated PR security reviews.'
 	}
 ];
 
@@ -56,7 +66,13 @@ export const PROFILE = {
 	badge: 'Senior Security Engineer · Google · Portland, OR',
 	location: 'Portland, OR',
 	headline: 'Cloud & AI Security Infrastructure.',
-	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. That unusual path has made me well-rounded. I care deeply about every user experience, and how functional and scalable each system is. Today at Google, I architect and build end-to-end secure cloud and AI platforms.',
+	bio:
+		'I started as an EMT before moving through UI/UX, full-stack ' +
+		'software engineering, and automation into cloud security. That ' +
+		'unusual path has made me well-rounded. I care deeply about every ' +
+		'user experience, and how functional and scalable each system is. ' +
+		'Today at Google, I architect and build end-to-end secure cloud ' +
+		'and AI platforms.',
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security' },
 		{ value: '3 Clouds', label: 'GCP · AWS · Azure' },
@@ -68,7 +84,8 @@ export const PROFILE = {
 export const CONTACT_INFO = {
 	heading: 'Contact',
 	description:
-		'Open to roles and conversations in cloud security architecture, AI security, and platform engineering.',
+		'Open to roles and conversations in cloud security architecture, AI ' +
+		'security, and platform engineering.',
 	email: 'brandon.lee.dring@gmail.com',
 	linkedinUrl: 'https://www.linkedin.com/in/brandon-dring/',
 	portfolioUrl: 'https://portfolio.eldringobrannde.dev/',
