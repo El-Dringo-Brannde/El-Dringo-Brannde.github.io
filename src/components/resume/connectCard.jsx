@@ -4,14 +4,16 @@ import { Copy, Check, ExternalLink, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '../../config/bio';
 import { copyTextToClipboard } from '../../utils/dom';
 
-const portfolioDisplay = CONTACT_INFO.portfolioUrl.replace(
-	/^https?:\/\/|\/$/g,
-	''
-);
+const formatDisplayUrl = url => url.replace(/^https?:\/\/(www\.)?|\/$/g, '');
 
 const COPYABLE_FIELDS = [
 	{ key: 'email', label: 'Email', value: CONTACT_INFO.email },
 	{ key: 'phone', label: 'Phone', value: CONTACT_INFO.phone }
+];
+
+const LINK_FIELDS = [
+	{ key: 'linkedin', label: 'LinkedIn', href: CONTACT_INFO.linkedinUrl },
+	{ key: 'portfolio', label: 'Portfolio', href: CONTACT_INFO.portfolioUrl }
 ];
 
 const ROW_CLASS =
@@ -73,22 +75,25 @@ const ConnectCard = ({ onToast }) => {
 						</div>
 					))}
 
-					<a
-						href={CONTACT_INFO.portfolioUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						className={ROW_CLASS}
-					>
-						<div className="min-w-0">
-							<div className="text-[10px] font-extrabold uppercase tracking-wider text-ink">
-								Portfolio
+					{LINK_FIELDS.map(({ key, label, href }) => (
+						<a
+							key={key}
+							href={href}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={ROW_CLASS}
+						>
+							<div className="min-w-0">
+								<div className="text-[10px] font-extrabold uppercase tracking-wider text-ink">
+									{label}
+								</div>
+								<div className="text-sm text-muted truncate">
+									{formatDisplayUrl(href)}
+								</div>
 							</div>
-							<div className="text-sm text-muted truncate">
-								{portfolioDisplay}
-							</div>
-						</div>
-						<ExternalLink className="w-4 h-4 text-muted shrink-0 mr-1" />
-					</a>
+							<ExternalLink className="w-4 h-4 text-muted shrink-0 mr-1" />
+						</a>
+					))}
 				</div>
 
 				<div className="no-print">
