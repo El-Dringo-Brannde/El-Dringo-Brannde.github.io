@@ -19,16 +19,15 @@ const Portfolio = ({ onSelectProject }) => {
 			<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
 				<div>
 					<h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#222222]">
-						Signature Work &amp; Impact
+						Selected Work
 					</h2>
 					<p className="text-sm sm:text-base text-[#717171] mt-1">
-						Zero-to-one systems I’ve architected and led—solving gnarly
-						cloud security, AI governance, and scale problems across
-						Google &amp; Nike.
+						Cloud security, AI automation, and infrastructure systems
+						built across Google &amp; Nike.
 					</p>
 				</div>
 				<span className="no-print text-xs font-semibold text-[#717171] bg-[#F7F7F7] px-3.5 py-1.5 rounded-full border border-[#EBEBEB] self-start sm:self-auto">
-					Select any card for the full case study
+					Select a card for details
 				</span>
 			</div>
 

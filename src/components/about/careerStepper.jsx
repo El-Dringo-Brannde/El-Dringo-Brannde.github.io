@@ -11,7 +11,7 @@ const CareerStepper = () => {
 	return (
 		<div className="pt-1">
 			<p className="text-xs font-bold uppercase tracking-wider text-[#717171] mb-3">
-				From EMT to Security Tech Lead — Explore each chapter
+				Background — Select a role
 			</p>
 			<div className="flex flex-wrap items-center gap-2">
 				{CAREER_STEPS.map((step, idx) => {

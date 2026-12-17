@@ -11,41 +11,41 @@ export const CAREER_STEPS = [
 		id: 'emt',
 		label: 'EMT',
 		icon: HeartPulse,
-		title: 'Calm Under Pressure & Rapid Triage',
+		title: 'Incident Triage Under Pressure',
 		insight:
-			'Before writing a single line of production code, emergency medical response taught me how to stay composed when everything is on fire—rapidly isolating root causes, communicating clearly under stress, and acting decisively on what matters most.'
+			'Working in emergency response trained me to stay calm during high-stakes incidents, isolate root causes quickly, and focus on the highest-impact actions first.'
 	},
 	{
 		id: 'uiux',
 		label: 'UI/UX Engineer',
 		icon: LayoutTemplate,
-		title: 'Security People Actually Want to Use',
+		title: 'Usability & Developer Empathy',
 		insight:
-			'Designing user interfaces left me with a lasting conviction: security guardrails fail when they feel like friction. Every platform I build starts with developer empathy—making the secure path the intuitive, effortless path.'
+			'Building user interfaces reinforced a simple rule: if a security control adds unnecessary friction, people will work around it. Good guardrails fit how developers already work.'
 	},
 	{
 		id: 'swe',
 		label: 'Software Engineer',
 		icon: Code2,
-		title: '0-to-1 Systems & Production Craft',
+		title: 'Full-Stack & Systems Engineering',
 		insight:
-			'Building full-stack software gave me the engineering depth to ship Go/Spanner control planes, custom Terraform providers, and production web apps myself—rather than handing teams a policy doc and hoping for the best.'
+			'Full-stack product work gave me the background to write Go/Spanner control planes, custom Terraform providers, and internal web apps directly rather than stopping at policy docs.'
 	},
 	{
 		id: 'automation',
 		label: 'Automation Engineer',
 		icon: Workflow,
-		title: 'Replacing Ticket Queues with Paved Roads',
+		title: 'Self-Service Infrastructure',
 		insight:
-			'Instead of fighting fires manually, I learned to turn recurring bottlenecks into self-service IaC pipelines, policy-as-code, and automated remediation that scale cleanly across thousands of projects.'
+			'Focused on replacing manual ticket queues with Terraform pipelines, policy-as-code, and automated remediation that scale across thousands of cloud accounts and projects.'
 	},
 	{
 		id: 'security',
 		label: 'Cloud Security Engineer',
 		icon: ShieldCheck,
-		title: 'Solving Ambiguity at Fleet Scale',
+		title: 'Cloud & AI Security Architecture',
 		insight:
-			'Today, every prior chapter comes together: stepping into Google’s hardest, least-defined cloud and AI security problems and turning them into durable platforms that unlock launches instead of blocking them.'
+			'At Google, I take on loosely defined cloud and AI security problems and turn them into production platforms that protect the fleet without blocking launches.'
 	}
 ];
 
@@ -58,8 +58,8 @@ export const PROFILE = {
 	badge: 'Senior Security Engineer (L5) · Google · Portland, OR',
 	location: 'Portland, OR',
 	copyrightYear: '2026',
-	headline: 'The security engineer who builds paved roads—not roadblocks.',
-	bio: 'My career started as an EMT, evolved through UI/UX and full-stack software engineering, and landed in cloud security—a path that taught me how systems fail under pressure and why developers route around controls that slow them down. Today at Google, I seek out ambiguous, high-stakes problems with no playbook and build end-to-end platforms—from Go/Spanner control planes and custom Terraform providers to Vertex AI security automation—that keep the fleet safe while helping teams ship faster.',
+	headline: 'Building cloud and AI security systems teams actually use.',
+	bio: 'I started out as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. That background shapes how I work: calm incident triage, practical developer workflows, and shipping the underlying infrastructure myself—from Go/Spanner control planes and custom Terraform providers to Vertex AI security automation.',
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security Eng.' },
 		{ value: '1,531', label: 'Merged Code Reviews' },
@@ -69,9 +69,9 @@ export const PROFILE = {
 };
 
 export const CONTACT_INFO = {
-	heading: 'Let’s Connect',
+	heading: 'Contact',
 	description:
-		'Hiring for senior/staff security, cloud platform, or AI governance leadership? I’d love to chat about building secure platforms that move teams faster.',
+		'Open to roles and conversations in cloud security architecture, AI security, and platform engineering.',
 	email: 'brandon.lee.dring@gmail.com',
 	phone: '+(1) 541-510-5034',
 	portfolioUrl: 'https://portfolio.eldringobrannde.dev/',
