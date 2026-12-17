@@ -56,7 +56,7 @@ export const PROFILE = {
 	badge: 'Senior Security Engineer · Google · Portland, OR',
 	location: 'Portland, OR',
 	headline: 'Cloud & AI Security Infrastructure.',
-	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. Today at Google, I work on cloud and AI security infrastructure—writing Go/Spanner control planes, custom Terraform providers, and Vertex AI security tooling.',
+	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. That unusual path has made me a well-rounded engineer—comfortable thinking about user experience, writing production systems, and staying level-headed during incidents. Today at Google, I work on cloud and AI security infrastructure, building Go/Spanner control planes, custom Terraform providers, and Vertex AI security tooling.',
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security' },
 		{ value: '3 Clouds', label: 'GCP · AWS · Azure' },
