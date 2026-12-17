@@ -20,7 +20,11 @@ const ProjectModal = ({ project, onClose }) => {
 			role="dialog"
 			aria-modal="true"
 			className="no-print fixed inset-0 z-50 flex items-center justify-center p-4"
-			style={{ backgroundColor: 'rgba(17, 17, 17, 0.88)' }}
+			style={{
+				backgroundColor: 'rgba(17, 17, 17, 0.35)',
+				backdropFilter: 'blur(12px)',
+				WebkitBackdropFilter: 'blur(12px)'
+			}}
 			onClick={onClose}
 		>
 			<div
