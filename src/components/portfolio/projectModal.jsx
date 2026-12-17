@@ -17,7 +17,9 @@ const ProjectModal = ({ project, onClose }) => {
 
 	return (
 		<div
-			className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/50 backdrop-blur-xs"
+			role="dialog"
+			aria-modal="true"
+			className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#222222]/60"
 			onClick={onClose}
 		>
 			<div
