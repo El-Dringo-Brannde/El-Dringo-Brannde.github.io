@@ -58,10 +58,10 @@ export const PROFILE = {
 	headline: 'Cloud & AI Security Infrastructure.',
 	bio: 'I started as an EMT before moving through UI/UX, full-stack software engineering, and automation into cloud security. Today at Google, I work on cloud and AI security infrastructure—writing Go/Spanner control planes, custom Terraform providers, and Vertex AI security tooling.',
 	stats: [
-		{ value: '8+ yrs', label: 'Cloud & Security Eng.' },
-		{ value: '1,531', label: 'Merged Code Reviews' },
-		{ value: '3,000+', label: 'AI Projects Secured' },
-		{ value: '35.2M/mo', label: 'Private Webhooks' }
+		{ value: '8+ yrs', label: 'Cloud & Security' },
+		{ value: '3 Clouds', label: 'GCP · AWS · Azure' },
+		{ value: 'Tech Lead', label: 'Google · L5' },
+		{ value: 'B.S. CS', label: 'Magna Cum Laude' }
 	]
 };
 
