@@ -83,7 +83,12 @@ export const PROJECTS = [
 			'Identified and proved a fleet-wide firewall bypass via regional Cloud NAT, then added custom Org Policies and IAM Deny spoke-lockout controls to baseline governance.',
 			'Fixed the root cause of a ~6,000-org false firewall violation backlog and automated lifecycle decommissioning for 20,715 abandoned GCP projects.'
 		],
-		tags: ['Private Service Connect', 'Cloud Run', 'GitHub Enterprise', 'Org Policies']
+		tags: [
+			'Private Service Connect',
+			'Cloud Run',
+			'GitHub Enterprise',
+			'Org Policies'
+		]
 	},
 	{
 		id: 'corp-run',

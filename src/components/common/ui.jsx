@@ -1,6 +1,11 @@
 import React from 'react';
 
-export const Container = ({ as: Tag = 'div', className = '', children, ...props }) => (
+export const Container = ({
+	as: Tag = 'div',
+	className = '',
+	children,
+	...props
+}) => (
 	<Tag
 		className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`.trim()}
 		{...props}

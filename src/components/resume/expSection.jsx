@@ -4,7 +4,9 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { BulletList } from '../common/ui';
 
 const ExpSection = ({ job, isExpanded, onToggle }) => {
-	const borderClass = job.isCurrent ? 'border-brand/40' : 'border-line-strong';
+	const borderClass = job.isCurrent
+		? 'border-brand/40'
+		: 'border-line-strong';
 	const dotClass = job.isCurrent ? 'bg-brand' : 'bg-ink';
 
 	return (
@@ -41,7 +43,9 @@ const ExpSection = ({ job, isExpanded, onToggle }) => {
 				onClick={onToggle}
 				className="no-print mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-ink underline underline-offset-4 hover:text-brand transition-colors cursor-pointer"
 			>
-				<span>{isExpanded ? 'Hide highlights' : 'Show highlights'}</span>
+				<span>
+					{isExpanded ? 'Hide highlights' : 'Show highlights'}
+				</span>
 				{isExpanded ? (
 					<ChevronUp className="w-3.5 h-3.5" />
 				) : (
@@ -50,7 +54,10 @@ const ExpSection = ({ job, isExpanded, onToggle }) => {
 			</button>
 
 			{isExpanded && (
-				<BulletList items={job.highlights} className="mt-3 text-muted" />
+				<BulletList
+					items={job.highlights}
+					className="mt-3 text-muted"
+				/>
 			)}
 		</div>
 	);

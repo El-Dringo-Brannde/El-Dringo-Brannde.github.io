@@ -20,10 +20,10 @@ const Portfolio = ({ onSelectProject }) => {
 		>
 			<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
 				<div>
-					<SectionHeading>Selected Work</SectionHeading>
+					<SectionHeading>Projects</SectionHeading>
 					<p className="text-sm sm:text-base text-muted mt-1">
-						Cloud security, AI automation, and infrastructure systems
-						built across Google &amp; Nike.
+						Cloud security, AI automation, and infrastructure
+						systems built across Google &amp; Nike.
 					</p>
 				</div>
 				<span className="no-print text-xs font-semibold text-muted bg-surface px-3.5 py-1.5 rounded-full border border-line self-start sm:self-auto">

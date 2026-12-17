@@ -32,11 +32,15 @@ const PortfolioCard = ({ project, onSelect }) => (
 				{project.summary}
 			</p>
 
-			<TagList tags={project.tags} variant="card" className="gap-1.5 mt-4" />
+			<TagList
+				tags={project.tags}
+				variant="card"
+				className="gap-1.5 mt-4"
+			/>
 
 			<div className="no-print mt-4 pt-3 border-t border-line flex items-center justify-between text-xs font-bold text-ink">
 				<span className="group-hover:text-brand transition-colors">
-					Read the case study
+					Highlights
 				</span>
 				<ArrowRight className="w-4 h-4 text-muted group-hover:text-brand group-hover:translate-x-0.5 transition-all" />
 			</div>
