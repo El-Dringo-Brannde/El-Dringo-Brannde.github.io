@@ -7,30 +7,36 @@ const jobExp = [
 		subtitle: 'Promoted Oct 2024 · AI & Cloud Security Tech Lead',
 		summary:
 			'Tech Lead building cloud infrastructure to secure AI ' +
-			'applications—from managed Vertex AI across 3,000+ projects and ' +
-			'production LLM/RAG security automation to a scalable egress ' +
+			'applications—from managed Vertex AI across 3,000+ projects' +
+			' to a scalable egress ' +
 			'architecture designed for 500K+ GCP projects.',
 		isCurrent: true,
 		highlights: [
 			{
-				label: 'Managed AI Security & Launch Unblocking:',
+				label: 'Managed AI Security:',
 				text:
-					'Architected managed Vertex AI security ' +
-					'(Terraform modules and IAM Deny model-exfiltration ' +
-					'controls) to scale adoption from ~600 teams to ' +
+					'Architected managed secure Vertex AI platform ' +
+					'for secure internal AI usage with NTK data that scaled to ~600 teams & ' +
 					'3,000+ projects, and unblocked Google I/O AI ' +
-					'developer launches by replacing scaling-capped ' +
-					'VPC-SC perimeters with org-wide access boundaries.'
+					'developer launches by replacing heavy weight ' +
+					'legacy controls with scalable access boundaries.'
 			},
 			{
 				label: 'Production LLM & RAG Security Automation:',
 				text:
 					'Built and shipped a Vertex AI Vector Search ' +
 					'RAG GitHub App on Cloud Run that runs automated ' +
-					'security PR reviews from natural-language policies ' +
-					'at ~$0.15 per review, backed by an LLM-as-judge ' +
-					'evaluation suite, while driving SLSA Level 3 ' +
-					'attestation across 1,000+ GCP orgs.'
+					'security PR reviews from natural-language policy ' +
+					'documents at ~$0.15 per review, backed by an ' +
+					'LLM-as-judge evaluation pipeline.'
+			},
+			{
+				label: 'Supply-Chain Security & Code Provenance:',
+				text:
+					'Co-launched SLSA Level 3 build attestation for ' +
+					'Cloud Run workloads, enabling verifiable code ' +
+					'provenance and secure SBOMs across 1,000+ GCP ' +
+					'orgs.'
 			},
 			{
 				label: 'Enterprise Cloud Egress & AI Isolation:',
