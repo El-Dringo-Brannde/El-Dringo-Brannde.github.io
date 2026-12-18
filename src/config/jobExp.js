@@ -4,9 +4,7 @@ const jobExp = [
 		company: 'Google',
 		title: 'Senior Security Engineer (L5)',
 		period: 'Feb 2022 – Present',
-		subtitle:
-			'Promoted Oct 2024 · AI & Cloud Security Tech Lead · 1,531 merged ' +
-			'code reviews',
+		subtitle: 'Promoted Oct 2024 · AI & Cloud Security Tech Lead',
 		summary:
 			'Tech Lead focused on AI and cloud security architecture—securing ' +
 			'managed Vertex AI across 3,000+ projects, shipping production ' +

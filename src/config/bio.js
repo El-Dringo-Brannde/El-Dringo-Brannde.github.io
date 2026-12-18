@@ -3,7 +3,11 @@ import {
 	LayoutTemplate,
 	Code2,
 	Workflow,
-	ShieldCheck
+	ShieldCheck,
+	Bike,
+	Mountain,
+	Home,
+	Wrench
 } from 'lucide-react';
 
 export const CAREER_STEPS = [
@@ -80,6 +84,13 @@ export const PROFILE = {
 		{ value: 'B.S. CS', label: 'Magna Cum Laude' }
 	]
 };
+
+export const HOBBIES = [
+	{ label: 'Dirt biking', icon: Bike },
+	{ label: 'PNW outdoors & national parks', icon: Mountain },
+	{ label: 'Home automation', icon: Home },
+	{ label: '3D printing & side projects', icon: Wrench }
+];
 
 export const CONTACT_INFO = {
 	heading: 'Contact',
