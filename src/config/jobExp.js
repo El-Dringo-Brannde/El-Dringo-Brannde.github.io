@@ -6,10 +6,10 @@ const jobExp = [
 		period: 'Feb 2022 – Present',
 		subtitle: 'Promoted Oct 2024 · AI & Cloud Security Tech Lead',
 		summary:
-			'Tech Lead focused on AI and cloud security architecture—securing ' +
-			'managed Vertex AI across 3,000+ projects, shipping production ' +
-			'LLM/RAG security automation, and designing Go/Spanner networking ' +
-			'infrastructure.',
+			'Tech Lead building cloud infrastructure to secure AI ' +
+			'applications—from managed Vertex AI across 3,000+ projects and ' +
+			'production LLM/RAG security automation to a scalable egress ' +
+			'architecture designed for 500K+ GCP projects.',
 		isCurrent: true,
 		highlights: [
 			{
