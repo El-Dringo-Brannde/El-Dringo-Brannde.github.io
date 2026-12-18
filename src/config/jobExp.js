@@ -49,16 +49,22 @@ const jobExp = [
 					'research workloads.'
 			},
 			{
-				label: 'Serverless Platform & P0 Response:',
+				label: 'GitHub Events Networking Architecture:',
+				text:
+					'Built a scalable, private networking architecture ' +
+					'(Private Service Connect) for GitHub Apps used by ' +
+					'compute and AI teams—eliminating public ingress ' +
+					'across 35.2M webhooks/mo and serving as the ' +
+					'foundation for Google’s GitHub events platform.'
+			},
+			{
+				label: 'Serverless Platform & IaC Governance:',
 				text:
 					'Co-initiated the deprecation of a legacy ' +
 					'insecure serverless platform and migrated ~400+ ' +
 					'teams and 2,000+ apps onto a hardened replacement ' +
-					'with full SDLC controls, led 15-day remediation ' +
-					'of a 91-day P0 internal RPC exposure, removed ' +
-					'public ingress across 35.2M webhooks/mo, and ' +
-					'co-founded an org-wide Terraform code-quality ' +
-					'certification program.'
+					'with full SDLC, and co-founded an org-wide ' +
+					'Terraform code-quality certification program.'
 			}
 		]
 	},
