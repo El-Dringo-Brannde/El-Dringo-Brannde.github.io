@@ -33,31 +33,32 @@ const jobExp = [
 			{
 				label: 'Supply-Chain Security & Code Provenance:',
 				text:
-					'Co-launched SLSA Level 3 build attestation for ' +
+					'Drove internal SLSA Level 3 build attestation for ' +
 					'Cloud Run workloads, enabling verifiable code ' +
-					'provenance and secure SBOMs across 1,000+ GCP ' +
+					'provenance and secure SBOMs across 1,000+ ' +
 					'orgs.'
 			},
 			{
 				label: 'Enterprise Cloud Egress & AI Isolation:',
 				text:
-					'Designed and led Google’s centralized internal ' +
-					'GCP egress platform (Secure Web Proxy + Network ' +
-					'Connectivity Center), building a Go/Spanner control ' +
-					'plane and custom Terraform provider to shard past ' +
-					'GCP’s 250-spoke limit with regional TLS 1.2+ ' +
+					"Designed and led Google's centralized internal " +
+					'GCP egress platform, building a Go/Spanner control ' +
+					'plane and custom Terraform provider to automatically shard past ' +
+					"GCP's 250-spoke limit with regional TLS 1.2+ " +
 					'inspection and single-tenant isolation for AI ' +
 					'research workloads.'
 			},
 			{
 				label: 'Serverless Platform & P0 Response:',
 				text:
-					'Co-initiated a hardened internal serverless ' +
-					'platform (400+ teams), led 15-day remediation of a ' +
-					'91-day P0 internal RPC exposure, removed public ' +
-					'ingress across 35.2M webhooks/mo, and co-founded an ' +
-					'org-wide Terraform code-quality certification ' +
-					'program.'
+					'Co-initiated the deprecation of a legacy ' +
+					'insecure serverless platform and migrated ~400+ ' +
+					'teams and 2,000+ apps onto a hardened replacement ' +
+					'with full SDLC controls, led 15-day remediation ' +
+					'of a 91-day P0 internal RPC exposure, removed ' +
+					'public ingress across 35.2M webhooks/mo, and ' +
+					'co-founded an org-wide Terraform code-quality ' +
+					'certification program.'
 			}
 		]
 	},
