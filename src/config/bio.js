@@ -5,9 +5,12 @@ import {
 	Workflow,
 	ShieldCheck,
 	Bike,
-	Mountain,
-	Home,
-	Wrench
+	Box,
+	Flag,
+	Flame,
+	Footprints,
+	Hammer,
+	Snowflake
 } from 'lucide-react';
 
 export const CAREER_STEPS = [
@@ -86,10 +89,13 @@ export const PROFILE = {
 };
 
 export const HOBBIES = [
-	{ label: 'Dirt biking', icon: Bike },
-	{ label: 'PNW outdoors & national parks', icon: Mountain },
-	{ label: 'Home automation', icon: Home },
-	{ label: '3D printing & side projects', icon: Wrench }
+	{ label: 'Marathon training', icon: Footprints },
+	{ label: 'Golfing', icon: Flag },
+	{ label: '3D printing', icon: Box },
+	{ label: 'Home renovation', icon: Hammer },
+	{ label: 'Snowboarding', icon: Snowflake },
+	{ label: 'Motorcycle riding', icon: Bike },
+	{ label: 'BBQing', icon: Flame }
 ];
 
 export const CONTACT_INFO = {
