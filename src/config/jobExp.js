@@ -4,46 +4,67 @@ const jobExp = [
 		company: 'Google',
 		title: 'Senior Security Engineer (L5)',
 		period: 'Feb 2022 – Present',
-		subtitle: `Promoted Oct 2024 · AI & Cloud Security Tech Lead · 1,531
-			merged code reviews`,
-		summary: `Tech Lead focused on AI and cloud security
-			architecture—securing managed Vertex AI across 3,000+ projects,
-			shipping production LLM/RAG security automation, and designing
-			Go/Spanner networking infrastructure.`,
+		subtitle: 'Promoted Oct 2024 · AI & Cloud Security Tech Lead',
+		summary:
+			'Tech Lead building cloud infrastructure to secure AI ' +
+			'applications—from managed Vertex AI across 3,000+ projects' +
+			' to a scalable egress ' +
+			'architecture designed for 500K+ GCP projects.',
 		isCurrent: true,
 		highlights: [
 			{
-				label: 'Managed AI Security & Launch Unblocking:',
-				text: `Architected managed Vertex AI security (Terraform modules
-					and IAM Deny model-exfiltration controls) to scale adoption
-					from ~600 teams to 3,000+ projects, and unblocked Google I/O
-					AI developer launches by replacing scaling-capped VPC-SC
-					perimeters with org-wide access boundaries.`
+				label: 'Managed AI Security:',
+				text:
+					'Architected managed secure Vertex AI platform ' +
+					'for secure internal AI usage with NTK data that scaled to ~600 teams & ' +
+					'3,000+ projects, and unblocked Google I/O AI ' +
+					'developer launches by replacing heavy weight ' +
+					'legacy controls with scalable access boundaries.'
 			},
 			{
 				label: 'Production LLM & RAG Security Automation:',
-				text: `Built and shipped a Vertex AI Vector Search RAG GitHub
-					App on Cloud Run that runs automated security PR reviews
-					from natural-language policies at ~$0.15 per review, backed
-					by an LLM-as-judge evaluation suite, while driving SLSA
-					Level 3 attestation across 1,000+ GCP orgs.`
+				text:
+					'Built and shipped a Vertex AI Vector Search ' +
+					'RAG GitHub App on Cloud Run that runs automated ' +
+					'security PR reviews from natural-language policy ' +
+					'documents at ~$0.15 per review, backed by an ' +
+					'LLM-as-judge evaluation pipeline.'
+			},
+			{
+				label: 'Supply-Chain Security & Code Provenance:',
+				text:
+					'Drove internal SLSA Level 3 build attestation for ' +
+					'Cloud Run workloads, enabling verifiable code ' +
+					'provenance and secure SBOMs across 1,000+ ' +
+					'orgs.'
 			},
 			{
 				label: 'Enterprise Cloud Egress & AI Isolation:',
-				text: `Designed and led Google’s centralized internal GCP egress
-					platform (Secure Web Proxy + Network Connectivity Center),
-					building a Go/Spanner control plane and custom Terraform
-					provider to shard past GCP’s 250-spoke limit with regional
-					TLS 1.2+ inspection and single-tenant isolation for AI
-					research workloads.`
+				text:
+					"Designed and led Google's centralized internal " +
+					'GCP egress platform, building a Go/Spanner control ' +
+					'plane and custom Terraform provider to automatically shard past ' +
+					"GCP's 250-spoke limit with regional TLS 1.2+ " +
+					'inspection and single-tenant isolation for AI ' +
+					'research workloads.'
 			},
 			{
-				label: 'Serverless Platform & P0 Response:',
-				text: `Co-initiated a hardened internal serverless platform
-					(400+ teams), led 15-day remediation of a 91-day P0 internal
-					RPC exposure, removed public ingress across 35.2M
-					webhooks/mo, and co-founded an org-wide Terraform
-					code-quality certification program.`
+				label: 'GitHub Events Networking Architecture:',
+				text:
+					'Built a scalable, private networking architecture ' +
+					'(Private Service Connect) for GitHub Apps used by ' +
+					'compute and AI teams—eliminating public ingress ' +
+					'across 35.2M webhooks/mo and serving as the ' +
+					'foundation for Google’s GitHub events platform.'
+			},
+			{
+				label: 'Serverless Platform & IaC Governance:',
+				text:
+					'Co-initiated the deprecation of a legacy ' +
+					'insecure serverless platform and migrated ~400+ ' +
+					'teams and 2,000+ apps onto a hardened replacement ' +
+					'with full SDLC, and co-founded an org-wide ' +
+					'Terraform code-quality certification program.'
 			}
 		]
 	},

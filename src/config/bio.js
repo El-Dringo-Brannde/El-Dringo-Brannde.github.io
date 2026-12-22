@@ -3,7 +3,14 @@ import {
 	LayoutTemplate,
 	Code2,
 	Workflow,
-	ShieldCheck
+	ShieldCheck,
+	Bike,
+	Box,
+	Flag,
+	Flame,
+	Footprints,
+	Hammer,
+	Snowflake
 } from 'lucide-react';
 
 export const CAREER_STEPS = [
@@ -73,6 +80,16 @@ export const PROFILE = {
 		{ value: 'B.S. CS', label: 'Magna Cum Laude' }
 	]
 };
+
+export const HOBBIES = [
+	{ label: 'Marathon training', icon: Footprints },
+	{ label: 'Golfing', icon: Flag },
+	{ label: '3D printing', icon: Box },
+	{ label: 'Home renovation', icon: Hammer },
+	{ label: 'Snowboarding', icon: Snowflake },
+	{ label: 'Motorcycle riding', icon: Bike },
+	{ label: 'BBQing', icon: Flame }
+];
 
 export const CONTACT_INFO = {
 	heading: 'Contact',

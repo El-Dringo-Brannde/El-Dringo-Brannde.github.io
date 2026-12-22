@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 
-import { PROFILE } from '../../config/bio';
+import { HOBBIES, PROFILE } from '../../config/bio';
 
 const initials = PROFILE.name
 	.split(/\s+/)
@@ -61,6 +61,23 @@ const ProfileCard = () => (
 						</div>
 					);
 				})}
+			</div>
+		</div>
+
+		<div className="mt-6 pt-5 border-t border-line">
+			<p className="text-[11px] font-bold uppercase tracking-wider text-muted mb-2.5">
+				Outside of Work
+			</p>
+			<div className="flex flex-wrap gap-2">
+				{HOBBIES.map(({ label, icon: Icon }) => (
+					<span
+						key={label}
+						className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-semibold text-ink"
+					>
+						<Icon className="w-3.5 h-3.5 text-brand shrink-0" />
+						<span>{label}</span>
+					</span>
+				))}
 			</div>
 		</div>
 	</div>
