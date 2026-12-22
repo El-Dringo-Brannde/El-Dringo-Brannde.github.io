@@ -8,10 +8,14 @@ on:
 
 env:
     PROJECT_ID: ${{ secrets.PROJECT_ID }}
+    REGION: us-central1
+    REPOSITORY: portfolio
+    IMAGE_NAME: me
 
 jobs:
-    docker:
-        name: 'Docker'
+    terraform-init:
+        name: 'Terraform Init Module'
+        if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
         runs-on: ubuntu-latest
 
         steps:
@@ -19,26 +23,54 @@ jobs:
               uses: actions/checkout@v4
 
             - name: Authenticate to Google Cloud
-              uses: google-github-actions/auth@v2
+              uses: google-github-actions/auth@v3
+              with:
+                  credentials_json: ${{ secrets.IDENTITY }}
+
+            - name: Setup Terraform
+              uses: hashicorp/setup-terraform@v3
+              with:
+                  cli_config_credentials_token: ${{ secrets.TF_API_KEY }}
+
+            - name: Terraform Init
+              run: terraform init
+
+            - name: Apply Init Module
+              run: terraform apply -auto-approve -target=module.init
+
+    docker:
+        name: 'Docker'
+        needs: terraform-init
+        if: always() && (needs.terraform-init.result == 'success' || needs.terraform-init.result == 'skipped')
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Authenticate to Google Cloud
+              uses: google-github-actions/auth@v3
               with:
                   credentials_json: ${{ secrets.IDENTITY }}
 
             - name: Set up Cloud SDK
-              uses: google-github-actions/setup-gcloud@v2
+              uses: google-github-actions/setup-gcloud@v3
 
             - name: Configure Docker
-              run: gcloud auth configure-docker --quiet
+              run: gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
 
             - name: Build
               run: |
+                  IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$IMAGE_NAME"
                   docker build \
-                    -t "gcr.io/$PROJECT_ID/me:${{ github.sha }}" \
-                    -t "gcr.io/$PROJECT_ID/me:latest" .
+                    -t "$IMAGE:${{ github.sha }}" \
+                    -t "$IMAGE:latest" .
 
             - name: Push
               run: |
-                  docker push "gcr.io/$PROJECT_ID/me:${{ github.sha }}"
-                  docker push "gcr.io/$PROJECT_ID/me:latest"
+                  IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$IMAGE_NAME"
+                  docker push "$IMAGE:${{ github.sha }}"
+                  docker push "$IMAGE:latest"
 
     terraform:
         name: 'Terraform'
@@ -50,7 +82,7 @@ jobs:
               uses: actions/checkout@v4
 
             - name: Authenticate to Google Cloud
-              uses: google-github-actions/auth@v2
+              uses: google-github-actions/auth@v3
               with:
                   credentials_json: ${{ secrets.IDENTITY }}
 

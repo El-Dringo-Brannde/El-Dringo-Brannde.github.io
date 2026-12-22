@@ -3,7 +3,8 @@ variable "required_services" {
     "run.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "domains.googleapis.com",
-    "iam.googleapis.com"
+    "iam.googleapis.com",
+    "artifactregistry.googleapis.com"
   ]
 }
 
