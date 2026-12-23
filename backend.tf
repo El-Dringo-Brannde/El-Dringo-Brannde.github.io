@@ -1,9 +1,8 @@
 terraform {
-  backend "remote" {
-    organization = "eldringobrannde"
-    workspaces {
-      name = "portfolio-prod"
-    }
+  required_version = ">= 1.3"
+  backend "gcs" {
+    bucket = "el-dringo-brannde-io-tfstate"
+    prefix = "portfolio/prod"
   }
   required_providers {
     google = {
