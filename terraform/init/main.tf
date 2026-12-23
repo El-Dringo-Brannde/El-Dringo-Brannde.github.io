@@ -5,6 +5,22 @@ resource "google_project_service" "required_service" {
   disable_on_destroy = false
 }
 
+resource "google_storage_bucket" "tfstate" {
+  name                        = "${var.project_id}-tfstate"
+  project                     = var.project_id
+  location                    = "us-central1"
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  versioning {
+    enabled = true
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
 resource "google_artifact_registry_repository" "portfolio" {
   project       = var.project_id
   location      = "us-central1"
