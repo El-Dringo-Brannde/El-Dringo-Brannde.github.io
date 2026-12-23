@@ -6,7 +6,7 @@ resource "google_cloud_run_service" "portfolio" {
   template {
     spec {
       containers {
-        image = "gcr.io/${var.project_id}/me:latest"
+        image = "us-central1-docker.pkg.dev/${var.project_id}/portfolio/me:${var.image_tag}"
       }
       service_account_name = google_service_account.cloud_run_service_account.email
     }

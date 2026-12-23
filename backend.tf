@@ -6,8 +6,14 @@ terraform {
     }
   }
   required_providers {
-    google = "~>3.48.0"
-    random = "~>3.0.0"
+    google = {
+      source  = "hashicorp/google"
+      version = "~> 6.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
+    }
   }
 }
 
@@ -27,6 +33,7 @@ module "init" {
 module "deploy" {
   source     = "./terraform/"
   project_id = var.project_id
+  image_tag  = var.image_tag
 
   depends_on = [module.init]
 }

@@ -1,51 +1,46 @@
-.App {
-  text-align: center;
+@import 'tailwindcss';
+
+@theme {
+	--color-ink: #222222;
+	--color-muted: #717171;
+	--color-line: #ebebeb;
+	--color-line-strong: #dddddd;
+	--color-surface: #f7f7f7;
+	--color-brand: #ff5a5f;
+	--color-brand-deep: #e31c5f;
+	--color-brand-soft: #fff0f1;
+	--color-brand-selection: #ffe4e6;
 }
 
-.hide-overflow-y{
-   overflow-y: hidden;
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
 }
 
-.overlay-div{
-   z-index: 5;
-   position: absolute;
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }
 
-.image-container-fill{
-   background-image: url('https://i.imgur.com/yB4EGz1.jpg');
-   background-size: cover;
-   height: 400px;
-   width: 25vw;
-}
-
-@media screen and (max-width: 600px){
-   .image-container-fill{
-      width: 45vw;
-   }
-}
-
-.full-screen{
-   height: 100vh;
-   max-width: 100%;
-   width: 100%;
-}
-
-.hide-overflow-x{
-   overflow-x: hidden;
-}
-
-.thick-characters{
-   font-size: 2.5rem;
-   font-weight: 700 !important;
-   color: white;
-}
-
-.margin-auto{
-   margin: auto;
-}
-
-.center-text {
-   display: flex !important;
-   justify-content: center;
-   align-items: flex-start;
+@media print {
+	.no-print {
+		display: none !important;
+	}
+	body {
+		background: #ffffff !important;
+		color: #222222 !important;
+	}
+	section {
+		break-inside: avoid;
+		padding-top: 14px !important;
+		padding-bottom: 14px !important;
+	}
+	article {
+		break-inside: avoid;
+		box-shadow: none !important;
+		border: 1px solid #dddddd !important;
+	}
+	aside {
+		position: static !important;
+		box-shadow: none !important;
+	}
 }

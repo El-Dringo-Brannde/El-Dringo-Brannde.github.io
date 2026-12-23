@@ -1,8 +1,9 @@
-FROM node:12-slim
-RUN mkdir -p usr/src/app
+FROM node:22-slim
 WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+RUN npm install -g serve && npm ci
 COPY . .
-RUN npm install -g serve && npm install && npm run build
+RUN npm run build
 
 EXPOSE 8080
 CMD ["serve", "-s", "-l", "8080", "./build"]

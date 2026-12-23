@@ -1,116 +1,51 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 
-import { Card, CardContent, CardMedia, Grid, Typography, Divider, Button } from '@material-ui/core';
-import ScrollAnimation from 'react-animate-on-scroll';
+import { TagList } from '../common/ui';
 
-let anime = ['Left', 'Up', 'Right', 'Left', 'Up', 'Right'];
+const PortfolioCard = ({ project, onSelect }) => (
+	<article
+		onClick={() => onSelect(project)}
+		className="group bg-white rounded-2xl border border-line-strong/80 overflow-hidden flex flex-col hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] transition-all duration-200 cursor-pointer"
+	>
+		<div
+			className={`p-5 bg-gradient-to-br ${project.accentBg} border-b border-line flex items-center justify-between gap-2`}
+		>
+			<div>
+				<span className="text-[11px] font-bold uppercase tracking-wider text-brand">
+					{project.category}
+				</span>
+				<div className="text-xs font-semibold text-muted mt-0.5">
+					{project.org} · {project.period}
+				</div>
+			</div>
+			<span className="px-2.5 py-1 rounded-full bg-white border border-line text-[11px] font-extrabold text-ink shadow-xs shrink-0">
+				{project.metric}
+			</span>
+		</div>
 
-class PortfolioCards extends React.Component {
-	state = {
-		checked: false
-	};
-	constructor(props) {
-		super(props);
-		this.handleChange = this.handleChange.bind(this);
-		this.navigateAway = this.navigateAway.bind(this);
-	}
+		<div className="p-5 flex-1 flex flex-col">
+			<h3 className="text-base font-bold text-ink group-hover:text-brand transition-colors leading-snug">
+				{project.title}
+			</h3>
+			<p className="text-sm text-muted mt-2 leading-relaxed flex-1">
+				{project.summary}
+			</p>
 
-	handleChange() {
-		this.setState({ checked: !this.state.checked });
-	}
+			<TagList
+				tags={project.tags}
+				variant="card"
+				className="gap-1.5 mt-4"
+			/>
 
-	navigateAway() {
-		window.location.href = this.props.link;
-	}
+			<div className="no-print mt-4 pt-3 border-t border-line flex items-center justify-between text-xs font-bold text-ink">
+				<span className="group-hover:text-brand transition-colors">
+					Highlights
+				</span>
+				<ArrowRight className="w-4 h-4 text-muted group-hover:text-brand group-hover:translate-x-0.5 transition-all" />
+			</div>
+		</div>
+	</article>
+);
 
-	render() {
-		return (
-			<Grid
-				item
-				lg={3}
-				style={{
-					margin: '50px 35px',
-					minHeight: '30vh',
-					height: '50vh',
-					width: '70vw'
-				}}
-			>
-				<ScrollAnimation
-					animateOnce
-					animateIn={`bounceIn${anime[this.props.idx]}`}
-				>
-					<div className="portfolio-item">
-						<Card
-							style={{
-								maxHeight: '100%',
-								maxWidth: '100%',
-								cursor: 'pointer'
-							}}
-							raised={this.state.checked}
-							className="portfolio-item-preview"
-							onClick={this.navigateAway}
-							onMouseEnter={this.handleChange}
-							onMouseLeave={this.handleChange}
-						>
-							<CardMedia
-								image={
-									process.env.PUBLIC_URL + this.props.image
-								}
-								style={{
-									paddingTop: '25%',
-									backgroundSize: 'contain',
-									maxHeight: '15vh'
-								}}
-							/>
-							<CardContent>
-								<Typography
-									gutterBottom
-									variant="h5"
-									component="h2"
-								>
-									{this.props.title}
-								</Typography>
-								<Typography
-									gutterBottom
-									variant="body2"
-									component="h2"
-									style={{ fontSize: '1em' }}
-								>
-									{this.props.description}
-								</Typography>
-								<Typography
-									variant="body2"
-									component="div"
-									style={{ background: '#edeae1' }}
-									className="portfolio-item-description"
-								>
-									Tech Used.
-									<Divider
-										component="div"
-										style={{ marginBottom: '5px' }}
-									/>
-									{this.props.tech.map((el, idx) => (
-										<i
-											key={el}
-											className={el}
-											style={{
-												fontSize: '3.2rem',
-												margin: '0px 5px'
-											}}
-										/>
-									))}
-									<Button href={this.props.link}>
-										<i className="fab fa-github fa-lg" />
-										&nbsp;View on Github
-									</Button>
-								</Typography>
-							</CardContent>
-						</Card>
-					</div>
-				</ScrollAnimation>
-			</Grid>
-		);
-	}
-}
-
-export default PortfolioCards;
+export default PortfolioCard;

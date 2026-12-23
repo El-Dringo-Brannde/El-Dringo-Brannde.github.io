@@ -1,9 +1,10 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
+import { createRoot } from 'react-dom/client';
+import './globals.css';
 import App from './App';
-import registerServiceWorker from './registerServiceWorker';
-// import 'typeface-roboto';
 
-ReactDOM.render(<App />, document.getElementById('root'));
-registerServiceWorker();
+createRoot(document.getElementById('root')).render(
+	<React.StrictMode>
+		<App />
+	</React.StrictMode>
+);

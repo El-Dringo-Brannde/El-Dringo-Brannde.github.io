@@ -1,97 +1,39 @@
 import React from 'react';
-import SkewedContainer from 'sc-react';
 
-import ScrollAnimation from 'react-animate-on-scroll';
-
-import SkillRating from './ratings';
-import Skills from '../../config/skills';
-import bio from '../../config/bio';
-
-import { Card, CardContent, Grid, Divider, Typography, IconButton } from '@material-ui/core';
+import { PROFILE } from '../../config/bio';
+import { Container } from '../common/ui';
+import CareerStepper from './careerStepper';
+import ProfileCard from './profileCard';
 
 const AboutMe = () => (
-	<>
-		<SkewedContainer
-			top="left"
-			bottom="left"
-			bgColor="#F44336"
-			noMargin
-			className="about-me"
-			style={{ marginBottom: 100 }}
-		>
-			<Grid container justify="center">
-				<ScrollAnimation animateOnce animateIn="bounceInDown">
-					<Typography variant="h1" className="text-center">
-						About Me
-					</Typography>
-				</ScrollAnimation>
-				<Divider style={{ margin: '5vh 15vw', width: '70vw' }} />
-			</Grid>
-			<Grid container justify="center">
-				<Grid item lg={3} >
-					<ScrollAnimation animateOnce animateIn="bounceInLeft">
-						<Card raised>
-							<div className="image-container-fill" />
-						</Card>
-					</ScrollAnimation>
-				</Grid>
-				<Grid item xl={3} style={{ margin: 25 }}>
-					<ScrollAnimation animateOnce animateIn="bounceInUp">
-						<Typography
-							variant="h4"
-							className="center-text"
-							style={{ marginTop: 0 }}
-						>
-							Skills
-						</Typography>
-						{Skills.map(skill => (
-							<SkillRating
-								key={skill.name}
-								skill={skill.name}
-								rating={skill.rating}
-							/>
-						))}
-					</ScrollAnimation>
-				</Grid>
-				<Grid
-					item
-					lg={4}
-				>
-					<ScrollAnimation animateOnce animateIn="bounceInRight">
-						<Card raised>
-							<CardContent>
-								<Typography variant="headline">Hi.</Typography>
-								<br />
-								{bio.map((el, idx) => (
-									<React.Fragment key={idx}>
-										<Typography
-											variant="body2"
-											style={{
-												fontSize: '1em',
-												lineHeight: '1.15em'
-											}}
-										>
-											{el}
-										</Typography>
-										<br />
-									</React.Fragment>
-								))}{' '}
-								<br />
-								<Typography variant="headline">
-									Social.
-								</Typography>
-								<IconButton href="https://github.com/El-Dringo-Brannde">
-									<i className="fab fa-github fa-lg" />
-								</IconButton>
-								<IconButton href="https://www.linkedin.com/in/brandon-dring/">
-									<i className="fab fa-linkedin fa-lg" />
-								</IconButton>
-							</CardContent>
-						</Card>
-					</ScrollAnimation>
-				</Grid>
-			</Grid>
-		</SkewedContainer>
-	</>
+	<Container
+		as="section"
+		id="about"
+		className="pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-line"
+	>
+		<div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+			<div className="lg:col-span-7 space-y-6">
+				<div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand/20 text-brand text-xs sm:text-sm font-semibold">
+					<span className="w-2 h-2 rounded-full bg-brand" />
+					<span>{PROFILE.badge}</span>
+				</div>
+
+				<h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink leading-[1.12]">
+					{PROFILE.headline}
+				</h1>
+
+				<CareerStepper />
+
+				<p className="text-base text-muted leading-relaxed pt-1">
+					{PROFILE.bio}
+				</p>
+			</div>
+
+			<div className="lg:col-span-5">
+				<ProfileCard />
+			</div>
+		</div>
+	</Container>
 );
+
 export default AboutMe;

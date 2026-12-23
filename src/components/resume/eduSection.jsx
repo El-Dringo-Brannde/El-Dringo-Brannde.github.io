@@ -1,86 +1,24 @@
 import React from 'react';
+import { GraduationCap } from 'lucide-react';
 
-import { Grid, Typography } from '@material-ui/core';
-
-const EduSection = props => (
-	<Grid container>
-		<Grid item xs style={{ padding: 20, maxWidth: '50vw' }}>
-			<Typography variant="h3">{props.title}</Typography>
-			<br />
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				<i>
-					{' '}
-					<strong>Summary - </strong>{' '}
-				</i>
-				{props.description}
-			</Typography>
-			<br />
-			<br />
-
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				<i>
-					<strong>Academics - </strong>
-				</i>
-				{props.academics}
-			</Typography>
-			<br />
-			<br />
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				<i>
-					<strong>Awards - </strong>
-				</i>
-				{props.awards}
-			</Typography>
-
-			<br />
-			<br />
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				<i>
-					{' '}
-					<strong>Activities -</strong>{' '}
-				</i>
-				{props.activities}
-			</Typography>
-		</Grid>
-		<Grid item lg={2} style={{ padding: 20, maxWidth: '10vw' }}>
-			<i className="fas fa-briefcase" />
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				<div>{props.company}</div>
-				<br /> <br />
-			</Typography>
-			<i className="far fa-clock" />
-			<br />
-			<Typography
-				variant="body2"
-				style={{ fontSize: '1em' }}
-				component="div"
-			>
-				{props.start}
-				<br />-<br />
-				{props.end}
-			</Typography>
-		</Grid>
-	</Grid>
+const EduSection = ({ school, degree, honors, period }) => (
+	<div className="p-5 rounded-2xl bg-surface border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+		<div className="flex items-center gap-4">
+			<div className="w-12 h-12 rounded-xl bg-white border border-line flex items-center justify-center shrink-0 shadow-xs">
+				<GraduationCap className="w-6 h-6 text-brand" />
+			</div>
+			<div>
+				<h3 className="text-base sm:text-lg font-bold text-ink">
+					{school}
+				</h3>
+				<p className="text-sm text-muted">
+					{degree} ·{' '}
+					<span className="font-semibold text-ink">{honors}</span>
+				</p>
+			</div>
+		</div>
+		<span className="text-sm font-semibold text-muted">{period}</span>
+	</div>
 );
 
 export default EduSection;
