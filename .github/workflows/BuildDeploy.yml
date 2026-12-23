@@ -49,14 +49,17 @@ jobs:
               uses: actions/checkout@v4
 
             - name: Authenticate to Google Cloud
+              if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
               uses: google-github-actions/auth@v3
               with:
                   credentials_json: ${{ secrets.IDENTITY }}
 
             - name: Set up Cloud SDK
+              if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
               uses: google-github-actions/setup-gcloud@v3
 
             - name: Configure Docker
+              if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
               run: gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
 
             - name: Build
@@ -67,6 +70,7 @@ jobs:
                     -t "$IMAGE:latest" .
 
             - name: Push
+              if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
               run: |
                   IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$IMAGE_NAME"
                   docker push "$IMAGE:${{ github.sha }}"
@@ -96,7 +100,7 @@ jobs:
 
             - name: Terraform Plan
               if: github.event_name == 'pull_request'
-              run: terraform plan -var="image_tag=${{ github.sha }}"
+              run: terraform plan
 
             - name: Terraform Apply
               if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
