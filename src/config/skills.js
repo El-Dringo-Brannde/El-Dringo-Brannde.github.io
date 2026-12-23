@@ -1,17 +1,22 @@
 export const TECH_STACK = [
 	'Go',
-	'TypeScript',
-	'React',
-	'Angular',
-	'Terraform',
 	'Python',
+	'TypeScript',
 	'SQL',
+	'Terraform',
 	'GCP',
 	'AWS',
 	'Azure',
-	'Vertex AI',
 	'Spanner',
-	'Cloud Run'
+	'Cloud Run',
+	'AWS Lambda',
+	'AI / LLM Security',
+	'Vertex AI / RAG',
+	'IAM & Zero Trust',
+	'Policy-as-Code',
+	'Private Service Connect',
+	'SLSA / SBOM',
+	'CSPM & WAF'
 ];
 
 export default TECH_STACK;

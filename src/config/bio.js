@@ -19,7 +19,9 @@ export const CAREER_STEPS = [
 		label: 'EMT',
 		icon: HeartPulse,
 		title: 'Incident Triage Under Pressure',
-		insight: `Turns out following diagnostic processes is basically debugging. Working as an EMT accidentally taught me to think like an engineer.`
+		insight: `Turns out following diagnostic processes is basically
+			debugging. Working as an EMT accidentally taught me to think like an
+			engineer.`
 	},
 	{
 		id: 'uiux',
@@ -36,7 +38,8 @@ export const CAREER_STEPS = [
 		icon: Code2,
 		title: 'Full-Stack & Systems Engineering',
 		insight: `Full-stack product work gave me the background to write
-			services and control planes to abstract the complexity of cloud rather than stopping at policy docs.`
+			services and control planes to abstract the complexity of cloud
+			rather than stopping at policy docs.`
 	},
 	{
 		id: 'automation',
@@ -68,16 +71,17 @@ export const PROFILE = {
 	bio: `I started as an EMT before doing UI/UX, full-stack software
 		engineering, and automation before landing in cloud security. That
 		unusual path has made me well-rounded and given me a unique perspective
-		about the overall user experience. The fun part about security work is making things as
-		transparent and frictionless as possible, while keeping them functional and
-		scalable. Engineers are smart, if you create an arduous
-		process, they're just going to find clever ways around it. At Google, I
-		architect and build end-to-end secure cloud and AI platforms.`,
+		about the overall user experience. The fun part about security work is
+		making things as transparent and frictionless as possible, while keeping
+		them functional and scalable. Engineers are smart, if you create an
+		arduous process, they're just going to find clever ways around it. At
+		Google, I architect and build end-to-end secure cloud and AI
+		platforms.`,
 	stats: [
 		{ value: '8+ yrs', label: 'Cloud & Security' },
 		{ value: '3 Clouds', label: 'GCP · AWS · Azure' },
 		{ value: 'Tech Lead', label: 'Google · L5' },
-		{ value: 'B.S. CS', label: 'Magna Cum Laude' }
+		{ value: 'B.S. CS \n UI/UX Specialization', label: 'Magna Cum Laude' }
 	]
 };
 

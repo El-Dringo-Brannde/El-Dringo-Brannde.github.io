@@ -25,21 +25,27 @@ export const PROJECTS = [
 		category: 'AI & Automation',
 		metric: '3,000+ AI Projects',
 		accentBg: 'from-purple-50 via-white to-rose-50',
-		summary: `Architected managed Vertex AI security controls—including
-			Terraform modules and IAM Deny model-exfiltration guardrails—scaling
-			adoption from ~600 teams to 3,000+ projects. Replaced scaling-capped
-			VPC-SC perimeters with org-wide access boundaries to unblock
-			internal AI launches for Google I/O.`,
+		summary: `Architected a managed Vertex AI platform for sensitive data
+			across ~600 teams and 3,000+ projects, replacing heavyweight legacy
+			controls with scalable access boundaries to unblock Google I/O AI
+			launches.`,
 		highlights: [
-			`Built reusable Terraform modules, IAM Deny model-exfiltration
-			controls, and least-privilege custom roles to support managed Vertex
-			AI rollout across 3,000+ projects.`,
-			`Unblocked Google I/O launches for internal AI developer tooling and
-			self-service cloud platforms by replacing VPC-SC perimeters with
-			Principal Access Boundaries, Hierarchical Firewalls, and
-			Identity-Aware Proxy (IAP) org policies.`
+			`Built reusable Terraform modules and governance controls to prevent
+			data exfiltration from models running sensitive data, supporting
+			managed Vertex AI rollout across ~600 teams and 3,000+ projects.`,
+			`Unblocked Google I/O launches for AI developer tooling and an
+			external SaaS product by replacing heavyweight legacy controls with
+			a suite of lightweight access boundaries achieving equivalent
+			protection.`
 		],
-		tags: ['Vertex AI', 'Model Exfiltration', 'Terraform', 'IAM Deny']
+		tags: [
+			'AI Security',
+			'Vertex AI',
+			'Model Exfiltration',
+			'IAM',
+			'Terraform',
+			'Policy-as-Code'
+		]
 	},
 	{
 		id: 'daice-supply-chain',
@@ -49,23 +55,29 @@ export const PROJECTS = [
 		category: 'AI & Automation',
 		metric: '~$0.15 / Review',
 		accentBg: 'from-emerald-50 via-white to-teal-50',
-		summary: `Built and shipped a Vertex AI RAG GitHub App on Cloud Run that
-			runs automated Terraform and security PR reviews from
-			natural-language policies at ~$0.15 per review. Also co-launched
-			SLSA Level 3 build attestation across 1,000+ GCP orgs.`,
+		summary: `Shipped a Vertex AI RAG GitHub App on Cloud Run for automated
+			PR security reviews at ~$0.15/review, plus SLSA-equivalent build
+			attestation and SBOM traceability across 1,000+ orgs.`,
 		highlights: [
 			`Architected and launched an automated PR review service on Cloud
 			Run using Vertex AI Vector Search RAG, policy-linking storage,
-			Firestore, and an LLM-as-judge evaluation suite to measure review
-			quality.`,
-			`Allowed security teams to write policies in natural language
+			Firestore, and an LLM-as-judge eval and test-generation suite.`,
+			`Enabled security teams to author policies in natural language
 			instead of static regex rules, keeping automated review costs around
 			~$0.15 per PR.`,
-			`Co-launched SLSA Level 3 build-attestation enforcement for internal
-			Git and GitHub-hosted Cloud Run workloads, advancing readiness
-			across 1,000+ GCP orgs (~725K projects) ahead of a Q2 2027 roadmap.`
+			`Drove internal SLSA-equivalent build-attestation enforcement for
+			internal Git and GitHub-hosted Cloud Run workloads across 1,000+
+			GCP orgs (~725K projects) 2 quarters ahead of schedule, delivering
+			verifiable code provenance and SBOM traceability.`
 		],
-		tags: ['Vertex AI RAG', 'LLM-as-Judge', 'Vector Search', 'SLSA Level 3']
+		tags: [
+			'LLM Security',
+			'RAG',
+			'LLM-as-Judge',
+			'Cloud Run',
+			'SLSA',
+			'SBOM'
+		]
 	},
 	{
 		id: 'egress-platform',
@@ -73,26 +85,26 @@ export const PROJECTS = [
 		org: 'Google',
 		period: '2026',
 		category: 'Architecture',
-		metric: '250+ Spoke Scale',
+		metric: '500K+ Project Scale',
 		accentBg: 'from-rose-50 via-white to-pink-50',
-		summary: `GCP's Network Connectivity Center (NCC) caps out at 250 spokes
-			per hub. I authored the architecture and led engineering for
-			Google's centralized internal egress platform—building a Go/Spanner
-			control plane and custom Terraform provider to shard past that limit
-			with dedicated AI tenant isolation and regional TLS 1.2+
-			inspection.`,
+		summary: `Designed Google’s centralized GCP egress platform—building a
+			Go/Spanner control plane and custom Terraform provider that shards
+			past GCP’s 250-spoke limit with single-tenant AI isolation.`,
 		highlights: [
-			`Built a Go/Spanner control-plane broker and custom Terraform
-			provider to shard workloads dynamically across NCC hubs, scaling
-			past GCP’s 250-spoke ceiling.`,
-			`Added dedicated single-tenant hub isolation for AI research
-			workloads alongside cross-region gateway discovery and colocated
-			regional Private CA TLS 1.2+ inspection.`,
-			`Rewrote the GitHub Enterprise egress compiler to treat GCP as the
-			live source of truth, adding malformed-tenant quarantine and
-			blocking presubmit validation.`
+			`Built a custom Go/Spanner control plane and Terraform provider to
+			shard workloads dynamically across projects, scaling past GCP’s
+			250-spoke ceiling for 500K+ GCP projects.`,
+			`Added dedicated single-tenant hub isolation for AI model evaluation
+			workloads alongside cross-region gateway discovery.`
 		],
-		tags: ['Go', 'Spanner', 'Terraform', 'AI Isolation', 'GCP Networking']
+		tags: [
+			'Go',
+			'Spanner',
+			'Terraform Provider',
+			'Zero Trust',
+			'Cloud Egress',
+			'AI Isolation'
+		]
 	},
 	{
 		id: 'webhook-governance',
@@ -102,27 +114,24 @@ export const PROJECTS = [
 		category: 'Fleet Governance',
 		metric: '35.2M Webhooks/mo',
 		accentBg: 'from-sky-50 via-white to-indigo-50',
-		summary: `Removed public ingress across 8 GitHub-to-Cloud Run
-			integrations handling 35.2M webhooks/month (1,400+ orgs) using a
-			multi-tenant Private Service Connect reverse proxy. Also closed a
-			fleet-wide Cloud NAT firewall bypass, cleared a ~6,000-org violation
-			backlog, and automated cleanup of 20.7K abandoned projects.`,
+		summary: `Architected a Private Service Connect networking layer for
+			GitHub Enterprise Apps handling 35.2M webhooks/mo—eliminating public
+			ingress for compute and AI teams.`,
 		highlights: [
-			`Built a multi-tenant Private Service Connect (PSC) reverse proxy
-			and Terraform modules to move 8 GitHub Enterprise integrations
-			(35.2M webhooks/mo across 1,400+ orgs) off public ingress.`,
-			`Identified and proved a fleet-wide firewall bypass via regional
-			Cloud NAT, then added custom Org Policies and IAM Deny spoke-lockout
-			controls to baseline governance.`,
+			`Built and launched a multi-tenant Private Service Connect (PSC)
+			reverse proxy to move GitHub Enterprise apps (35.2M webhooks/mo
+			across 1,400+ orgs) off public ingress.`,
 			`Fixed the root cause of a ~6,000-org false firewall violation
 			backlog and automated lifecycle decommissioning for 20,715 abandoned
 			GCP projects.`
 		],
 		tags: [
 			'Private Service Connect',
+			'Zero Trust',
 			'Cloud Run',
 			'GitHub Enterprise',
-			'Org Policies'
+			'Org Policies',
+			'Network Security'
 		]
 	},
 	{
@@ -131,27 +140,29 @@ export const PROJECTS = [
 		org: 'Google',
 		period: '2022–2025',
 		category: 'Leadership & Product',
-		metric: '400+ Teams',
+		metric: '400+ Teams · 2K+ Apps',
 		accentBg: 'from-amber-50 via-white to-rose-50',
-		summary: `Audited ~41K legacy App Engine apps (~32K publicly exposed)
-			and aligned corporate engineering and security leadership to launch
-			a hardened internal serverless platform now used by 400+ teams. Also
-			coordinated a 15-day remediation of a 91-day P0 exposing internal
-			production RPCs.`,
+		summary: `Co-initiated the deprecation of a legacy serverless platform,
+			migrating 400+ teams and 2,000+ apps onto a hardened Cloud Run
+			replacement with secure-by-default CI/CD and guardrails.`,
 		highlights: [
 			`Partnered with corporate engineering and security leadership to
 			launch a hardened Cloud Run platform; co-authored mandatory
 			service-identity enforcement, IAM Deny, and Org Policy ingress
 			guardrails and migrated major internal apps (including a 35K-MAU
 			developer tool).`,
-			`Found a 91-day P0 regression exposing internal production RPCs to
-			~320 unauthenticated external App Engine apps and coordinated
-			remediation within 15 days.`,
-			`Removed legacy RPC delegation opt-outs and disabled console
-			self-service enablement, reducing new proxy enablements from
-			~25/month to under 1/week.`
+			`Found a 91-day P0 regression exposing internal production services
+			to ~320 unauthenticated external App Engine apps and coordinated
+			remediation.`
 		],
-		tags: ['Cloud Run', 'App Engine', 'Security Strategy', 'P0 Response']
+		tags: [
+			'Serverless Security',
+			'Cloud Run',
+			'Platform Security',
+			'SDLC',
+			'Incident Response',
+			'Terraform'
+		]
 	},
 	{
 		id: 'iam-compliance',
@@ -163,21 +174,18 @@ export const PROJECTS = [
 		accentBg: 'from-slate-50 via-white to-blue-50',
 		summary: `Owned company-wide GCP IAM Deny adoption, classified 273+
 			internal cloud services to get Google’s hybrid-connectivity access
-			policy approved after three stalled attempts, shipped 20+ Go/SQL
+			policy approved after three stalled attempts, shipped 20+
 			compliance checks, and co-founded an internal Terraform code-review
 			certification program.`,
-		highlights: [
-			`Owned company-wide GCP IAM Deny adoption and acted as Cloud IAM
-			product liaison, advising on federated third-party GitHub Actions
-			OIDC identity and mandatory VM SSH lockouts.`,
-			`Audited and classified 273+ internal cloud services by data
-			sensitivity to co-author and pass Google’s hybrid-connectivity
-			access policy after three prior stalled attempts.`,
-			`Wrote 20+ Go, SQL, and Cloud Asset Inventory compliance checks and
-			co-founded an internal Terraform peer-review certification program
-			and style guide.`
-		],
-		tags: ['IAM Deny', 'Go', 'SQL', 'Terraform Governance']
+		highlights: [],
+		tags: [
+			'IAM',
+			'Policy-as-Code',
+			'Cloud Governance',
+			'Compliance Automation',
+			'Go',
+			'SQL'
+		]
 	},
 	{
 		id: 'gnotebooks',
@@ -185,24 +193,30 @@ export const PROJECTS = [
 		org: 'Google',
 		period: '2022–2026',
 		category: 'Leadership & Product',
-		metric: '6K–8K MAU (+600%)',
+		metric: '8K MAU (+600%)',
 		accentBg: 'from-orange-50 via-white to-amber-50',
-		summary: `Sole owner and maintainer of a 20% internal research workspace
-			serving 6K–8K monthly active users (+600% after migrating from App
+		summary: `Sole owner and maintainer of a 20% internal productivity tool
+			serving 8K monthly active users (+600% after migrating from App
 			Engine to Cloud Run) and a companion Manifest V3 Chrome extension
-			(2.6K MAU) with bidirectional NotebookLM sync, Drive conflict
+			(4K MAU) with bidirectional NotebookLM sync, Drive conflict
 			resolution, and Tab Groups.`,
 		highlights: [
 			`Migrated web hosting from legacy App Engine to a hardened internal
 			Cloud Run platform, eliminating cold starts and growing monthly
-			active users by 600% to 6K–8K MAU.`,
-			`Built a monorepo Angular Manifest V3 Chrome extension (2.6K MAU)
+			active users by 600% to 8K MAU.`,
+			`Built a monorepo Angular Manifest V3 Chrome extension (4K MAU)
 			with bidirectional NotebookLM sync, Google Drive conflict-resolution
 			sync, Tab Groups, and Workspace Docs comments.`,
-			`Automated the weekly Chrome Web Store release and cryptographically
+			`Automated the Chrome Web Store release and cryptographically
 			verified extension build pipeline.`
 		],
-		tags: ['TypeScript', 'Angular', 'NotebookLM Sync', 'Chrome MV3']
+		tags: [
+			'TypeScript',
+			'Angular',
+			'Chrome Extension (MV3)',
+			'Cloud Run',
+			'CI/CD'
+		]
 	},
 	{
 		id: 'nike-governance',
@@ -212,24 +226,25 @@ export const PROJECTS = [
 		category: 'Nike',
 		metric: 'Weeks → Minutes',
 		accentBg: 'from-zinc-50 via-white to-stone-100',
-		summary: `Owned Nike’s Google Cloud security posture through centralized
-			IaC workflows—managing Org Policies, federated IAM, firewalls,
-			logging, and vendor integrations to match parity with Nike’s other
-			cloud providers. Earlier, replaced ticket-driven Azure firewall
-			changes with self-service Terraform.`,
+		summary: `Owned Nike’s greenfield GCP security posture via centralized
+			IaC and replaced ServiceNow Azure firewall queues with self-service
+			Python/Terraform—cutting changes from weeks to minutes.`,
 		highlights: [
-			`Managed Nike’s GCP security baseline via a centralized IaC
-			repository covering Org Policies, IAM, firewalls, centralized log
-			exports, and automated violation remediation.`,
+			`Managed Nike’s greenfield GCP security baseline via centralized IaC
+			covering Org Policies, IAM, firewalls, centralized log exports, and
+			automated violation remediation.`,
 			`Handled internal consulting and third-party vendor integrations
-			connecting Google services into GCP, bringing GCP governance in line
-			with Nike’s other cloud providers.`,
-			`Automated Azure firewall rule import, editing, and deployment with
-			Python and Terraform—replacing ServiceNow ticket queues with
-			self-service configs reviewed by Networking (weeks → minutes)—and
-			built Python Hybrid Worker VM backup and agent checks.`
+			connecting Google services into GCP, bringing GCP governance to
+			parity with Nike’s other cloud providers.`
 		],
-		tags: ['GCP', 'Azure', 'Terraform', 'Python', 'IAM']
+		tags: [
+			'GCP',
+			'Azure',
+			'CSPM',
+			'Terraform',
+			'Python',
+			'Network Security'
+		]
 	},
 	{
 		id: 'nike-aws-fullstack',
@@ -239,24 +254,27 @@ export const PROJECTS = [
 		category: 'Nike',
 		metric: '~1,000 AWS Accounts',
 		accentBg: 'from-amber-50 via-white to-stone-100',
-		summary: `Automated central WAF deployments across ~1,000 AWS accounts,
-			built a 1-minute AWS Lambda offboarding script that cut access
-			revocation from a month to 1 day, and shipped TypeScript/Lambda
-			automation that scaled an internal Shopify store’s sales 20x.`,
+		summary: `Automated centralized WAF across ~1,000 AWS accounts, built
+			Lambda offboarding cutting revocation from 1 month to 1 day, and
+			shipped TypeScript/Lambda tools scaling Shopify sales 20x.`,
 		highlights: [
 			`Built Jenkins and Python pipelines to maintain a centralized IP
 			allow/deny list and deploy central WAF rules across ~1,000 AWS
 			accounts; also automated employee offboarding in a 1-minute AWS
 			Lambda script, cutting access revocation from 1 month to 1 day.`,
-			`Built TypeScript + AWS Lambda inventory sync and employee RBAC
+			`Built TypeScript and AWS Lambda inventory sync and employee RBAC
 			automation between a third-party warehouse and an internal Shopify
-			store, replacing weekly spreadsheets with bi-hourly updates and
-			growing sales 20x.`,
-			`Built JavaScript print-ready artwork automation saving ~4 hours per
-			design (adopted by Nike By You / Nike iD) and a React/MobX frontend
-			to program custom shoe-manufacturing equipment.`
+			store, replacing weekly spreadsheets with bi-hourly updates (20x
+			sales in 6 months).`
 		],
-		tags: ['AWS Lambda', 'Python', 'TypeScript', 'React', 'WAF']
+		tags: [
+			'AWS',
+			'AWS Lambda',
+			'WAF',
+			'Security Automation',
+			'Python',
+			'TypeScript'
+		]
 	}
 ];
 
